@@ -40,7 +40,7 @@ export function SiteMotion() {
           }
         });
       },
-      { threshold: [0, 0.01, 0.05, 0.12], rootMargin: '0px 0px -32px 0px' },
+      { threshold: [0, 0.01, 0.04], rootMargin: '80px 0px 40px 0px' },
     );
 
     const observeElements = (root: ParentNode) => {
@@ -91,30 +91,38 @@ export function SiteMotion() {
         intersectionObserver.unobserve(el);
       });
     };
-    // Last resort for embedded/emulated viewers where observers misbehave: if
-    // nothing has been revealed after ~1.5s, show everything instead of
-    // leaving the page blank. Normal browsers keep the scroll animation.
     const revealAllTimer = window.setTimeout(() => {
       if (!document.querySelector('[data-site-visible]')) revealAll();
-    }, 1500);
-    const failsafeTimer = window.setTimeout(revealInViewport, 600);
+    }, 600);
+    const failsafeTimer = window.setTimeout(revealInViewport, 200);
     window.addEventListener('hashchange', revealInViewport);
     window.addEventListener('scroll', revealInViewport, { passive: true });
 
+    let pendingNodes = new Set<HTMLElement>();
+    let mutationRaf: number | null = null;
     const mutationObserver = new MutationObserver((records) => {
       records.forEach((record) => {
         record.addedNodes.forEach((node) => {
           if (node instanceof HTMLElement) {
-            observeElements(node);
+            pendingNodes.add(node);
           }
         });
       });
+      if (pendingNodes.size > 0 && mutationRaf === null) {
+        mutationRaf = window.requestAnimationFrame(() => {
+          mutationRaf = null;
+          const batch = Array.from(pendingNodes);
+          pendingNodes.clear();
+          batch.forEach((node) => observeElements(node));
+        });
+      }
     });
     mutationObserver.observe(document.body, { childList: true, subtree: true });
 
     return () => {
       window.clearTimeout(failsafeTimer);
       window.clearTimeout(revealAllTimer);
+      if (mutationRaf !== null) window.cancelAnimationFrame(mutationRaf);
       window.removeEventListener('hashchange', revealInViewport);
       window.removeEventListener('scroll', revealInViewport);
       intersectionObserver.disconnect();

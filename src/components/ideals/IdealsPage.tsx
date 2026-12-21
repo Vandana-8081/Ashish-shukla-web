@@ -112,7 +112,7 @@ export function IdealsPage() {
         </div>
 
         {visiblePeople.length > 0 ? (
-          <div aria-live="polite" className="grid grid-cols-1 gap-5 min-[440px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-7">
+          <div aria-live="polite" className="grid grid-cols-1 gap-5 min-[440px]:grid-cols-2 min-[960px]:grid-cols-4 sm:gap-6">
             {visiblePeople.map(({ person, category }) => (
               <article key={person.id}>
                 <button
@@ -128,7 +128,7 @@ export function IdealsPage() {
                         ? (isHindi ? person.portraitAlt.hi : person.portraitAlt.en)
                         : copy.temporaryPortraitAlt}
                       fill
-                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                      sizes="(max-width: 640px) 50vw, (max-width: 960px) 50vw, 25vw"
                       className="object-contain object-center transition-transform duration-500 group-hover:scale-105"
                     />
                     {person.years && <span className="absolute bottom-3 left-3 rounded-full bg-[#141B38]/85 px-3 py-1 text-xs font-semibold text-white">{isHindi && person.yearsHi ? person.yearsHi : person.years}</span>}

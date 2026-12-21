@@ -182,9 +182,6 @@ export function MediaHero() {
           </SlideIn>
         </div>
       </div>
-
-      {/* Patriotic Tricolor Rule */}
-      <div className="tricolor-rule mt-12 sm:mt-16" />
     </header>
   );
 }

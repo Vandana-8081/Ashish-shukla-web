@@ -68,25 +68,24 @@ export function PageHero({
   return (
     <section className="relative flex min-h-[440px] items-end overflow-hidden bg-[var(--navy-deep)] md:min-h-[510px]">
       <motion.div
-        initial={{ scale: 1.12 }}
+        initial={{ scale: 1.06 }}
         animate={{ scale: 1 }}
-        transition={{ duration: 2.2, ease: [0.2, 0.8, 0.2, 1] }}
+        transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
         className="absolute inset-0"
       >
         <Image src={image} alt="" fill priority sizes="100vw" className={`object-cover ${position}`} />
       </motion.div>
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,29,44,.35),rgba(10,29,44,.9))]" />
-      <div className="tricolor-rule absolute inset-x-0 top-0" />
       <div className="container-site relative z-10 py-14 text-white md:py-16">
-        {t(eyebrow).trim() && <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }}
+        {t(eyebrow).trim() && <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28, delay: 0.03 }}
         className="ed-eyebrow !text-[#ffb27a]">{t(eyebrow)}</motion.div>}
         <ResponsiveLineSplit
           as="h1"
           key={t(title)}
           scrollTrigger={false}
-          delay={0.25}
-          duration={1.1}
-          stagger={0.12}
+          delay={0.04}
+          duration={0.34}
+          stagger={0.03}
           className="ed-title mt-4 max-w-[900px]"
         >
           {t(title)}
@@ -96,10 +95,10 @@ export function PageHero({
             as="p"
             key={t(text)}
             scrollTrigger={false}
-            delay={0.45}
-            duration={1.0}
-            stagger={0.08}
-            className="mt-6 max-w-3xl text-[17px] leading-8 text-white/80 md:text-[20px]"
+            delay={0.08}
+            duration={0.34}
+            stagger={0.025}
+            className="mt-6 max-w-3xl text-[17px] leading-[1.65] text-white/80 md:text-[20px]"
           >
             {t(text)}
           </ResponsiveLineSplit>
@@ -122,17 +121,17 @@ export function Timeline({ showHead = true }: { showHead?: boolean }) {
             return (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, x: left ? -90 : 90 }}
+                initial={{ opacity: 0, x: left ? -48 : 48 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
-                transition={{ duration: 1.05, ease: [0.25, 0.1, 0.25, 1] }}
+                viewport={{ once: true, amount: 'some', margin: '0px 0px -15px 0px' }}
+                transition={{ duration: 0.34, ease: [0.25, 0.1, 0.25, 1] }}
                 className="relative pb-10 pl-14 md:grid md:grid-cols-2 md:gap-16 md:pl-0"
               >
                 <span className="ed-pulse absolute left-[18px] top-6 z-10 h-3 w-3 -translate-x-1/2 rounded-full bg-[var(--saffron)] md:left-1/2">
                 </span>
                 <div className={`ed-card p-6 md:p-7 ${left ? 'md:col-start-1 md:text-right' : 'md:col-start-2'}`}>
                   <h3 className="font-editorial text-2xl font-bold text-[var(--navy)] md:text-[28px]">{t(s.title)}</h3>
-                  <p className="mt-2 leading-7 text-[#5d574f]">{t(s.text)}</p>
+                  <p className="mt-2 leading-[1.68] text-[#5d574f]">{t(s.text)}</p>
                 </div>
               </motion.div>
             );

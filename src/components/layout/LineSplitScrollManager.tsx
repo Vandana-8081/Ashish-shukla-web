@@ -85,37 +85,30 @@ export function LineSplitScrollManager() {
 
           splitInstances.push(split);
 
-          // Wrap each line in an overflow:hidden mask container with ample room for accents/matras
+          // Wrap each line in a clean mask container (padding/margin 0 so line spacing stays tight)
           const lineMasks: HTMLElement[] = [];
           split.lines.forEach((line) => {
             const mask = document.createElement('div');
             mask.className = 'split-line-mask';
             mask.style.overflow = 'hidden';
             mask.style.display = 'block';
-            mask.style.paddingTop = '0.22em';
-            mask.style.marginTop = '-0.22em';
-            mask.style.paddingBottom = '0.28em';
-            mask.style.marginBottom = '-0.28em';
+            mask.style.padding = '0';
+            mask.style.margin = '0';
             line.parentNode?.insertBefore(mask, line);
             mask.appendChild(line);
             lineMasks.push(mask);
           });
 
-          // Check if element is above the fold (within initial viewport)
-          const rect = target.getBoundingClientRect();
-          const isAboveFold = rect.top < window.innerHeight * 0.7;
-
           const st = ScrollTrigger.create({
             trigger: target,
-            start: 'top 88%',
-            toggleActions: 'play none none reverse',
+            start: 'top 94%',
+            toggleActions: 'play none none none',
             animation: gsap.from(split.lines, {
-              yPercent: 115,
+              yPercent: 100,
               opacity: 0,
-              duration: 1.05,
-              stagger: 0.1,
+              duration: 0.32,
+              stagger: 0.03,
               ease: 'power3.out',
-              delay: isAboveFold ? 0.2 : 0,
               onComplete: () => {
                 lineMasks.forEach((m) => {
                   m.style.overflow = 'visible';
@@ -132,13 +125,13 @@ export function LineSplitScrollManager() {
       });
     };
 
-    // Small delay to allow Next.js route DOM hydration
-    const timer = setTimeout(() => {
+    // Initialize immediately on the next frame for instant route rendering
+    let rafId = requestAnimationFrame(() => {
       initAll();
-    }, 100);
+    });
 
-    // Also run when custom fonts (Garamond, Rozha One) finish loading to reflow exact lines
-    if (document.fonts?.ready) {
+    // Only re-split once custom fonts finish loading if they were not already loaded
+    if (document.fonts && document.fonts.status !== 'loaded') {
       document.fonts.ready.then(() => {
         if (!isDisposed) {
           initAll();
@@ -162,7 +155,7 @@ export function LineSplitScrollManager() {
 
     return () => {
       isDisposed = true;
-      clearTimeout(timer);
+      cancelAnimationFrame(rafId);
       clearTimeout(resizeTimer);
       window.removeEventListener('resize', onResize);
       scrollTriggers.forEach((st) => st.kill());

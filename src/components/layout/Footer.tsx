@@ -51,10 +51,9 @@ export function Footer() {
 
   return (
     <footer className="bg-[var(--navy-deep)] text-white/85">
-      <div className="tricolor-rule" />
-      <div className="pt-14 pb-6">
+      <div className="pt-12 pb-3">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-8 border-b border-white/10">
           {/* Brand Info */}
           <div className="md:col-span-5 space-y-5">
             <Link href={`/${locale}`} className="inline-flex rounded-lg focus-visible:outline-2 focus-visible:outline-[#F5660A]">
@@ -123,7 +122,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Credits & Copyright */}
-        <div className="pt-5 flex flex-col sm:flex-row items-center justify-between text-sm text-white/60 gap-4 sm:gap-6">
+        <div className="pt-3 flex flex-col sm:flex-row items-center justify-between text-xs sm:text-sm text-white/60 gap-3 sm:gap-4">
           <div>
             © 2026 {dict.brand.name}. {dict.common.allRightsReserved}
           </div>
@@ -132,18 +131,18 @@ export function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Digital Experience Partner: PRAIB Advisors LLP"
-            className="group inline-flex max-w-full items-center gap-3 rounded-full border border-white/20 bg-white/5 py-1.5 pl-4 pr-2 text-white/90 transition-colors hover:border-[#ffb27a]/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffb27a] sm:gap-4 sm:pl-5 sm:pr-3"
+            className="group inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/20 bg-white/5 py-1 pl-3.5 pr-1.5 text-white/90 transition-colors hover:border-[#ffb27a]/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffb27a] sm:gap-3 sm:pl-4 sm:pr-2"
           >
-            <span className="min-w-0">
-              <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-white/70 sm:text-sm">
+            <span className="min-w-0 leading-tight">
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-white/70 sm:text-[11px]">
                 Digital Experience Partner
               </span>
-              <span className="mt-0.5 block truncate font-editorial text-base font-bold text-white transition-colors group-hover:text-[#FFCA9E] sm:text-lg">
+              <span className="block truncate font-editorial text-sm font-bold text-white transition-colors group-hover:text-[#FFCA9E] sm:text-[15px]">
                 PRAIB Advisors LLP
               </span>
             </span>
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#ffb27a] text-[#ffb27a] transition-colors group-hover:bg-[#ffb27a] group-hover:text-[var(--navy-deep)] sm:h-9 sm:w-9">
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#ffb27a] text-[#ffb27a] transition-colors group-hover:bg-[#ffb27a] group-hover:text-[var(--navy-deep)]">
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
             </span>
           </a>
         </div>

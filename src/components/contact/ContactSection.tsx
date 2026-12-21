@@ -3,7 +3,6 @@
 import { useRef, useState, type FormEvent } from 'react';
 import Image from 'next/image';
 import {
-  ArrowDown,
   ArrowUpRight,
   Mail,
   MapPin,
@@ -181,56 +180,53 @@ export function ContactSection({ as = 'h1', id, className = '' }: ContactSection
   return (
     <div id={id} className={`w-full ${className}`}>
       {/* =====================================================================
-          1. HERO SECTION - Editorial Split Dark Navy with Glowing Ambient Orbs
+          1. HERO SECTION - Warm Cream Saffron Wave Banner (Desktop & Mobile)
       ====================================================================== */}
-      <section className="relative isolate overflow-hidden bg-[#0A1927] text-white">
-        {/* Subtle grid background texture */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-30 opacity-40 [background-image:linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] [background-size:48px_48px]"
-        />
+      <section className="relative isolate overflow-hidden border-b border-[#E8E2D8] bg-[#FAF3E8] text-[#151210]">
+        {/* Desktop Banner Background */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 hidden md:block">
+          <Image
+            src="/images/contact/contact-banner-desktop.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </div>
 
-        {/* Ambient Saffron and Green Glow Orbs */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-32 top-16 -z-20 h-[450px] w-[450px] rounded-full bg-[#F5660A]/14 blur-[120px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 bottom-0 -z-20 h-[450px] w-[450px] rounded-full bg-[#138808]/14 blur-[130px]"
-        />
+        {/* Mobile Banner Background */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 md:hidden">
+          <Image
+            src="/images/contact/contact-banner-mobile.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </div>
 
         <Container size="wide">
-          <div className="grid gap-6 pt-6 sm:pt-8 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <div className="grid gap-6 pt-14 sm:pt-16 lg:grid-cols-12 lg:items-end lg:gap-8 lg:pt-8">
             {/* Left Content */}
             <SlideIn
               direction="left"
               immediate
-              duration={0.95}
-              distance={90}
-              className="flex items-center py-4 sm:py-6 lg:col-span-6 lg:py-6"
+              duration={0.35}
+              distance={48}
+              className="flex items-center py-4 sm:py-6 lg:col-span-6 lg:py-8"
             >
               <div className="max-w-[580px]">
-                <HeadingTag className="font-editorial text-[clamp(44px,6vw,76px)] font-bold leading-[0.92] tracking-[-0.045em] text-white">
+                <HeadingTag className="font-editorial text-[clamp(44px,6vw,76px)] font-bold leading-[0.95] tracking-[-0.03em] text-[#151210]">
                   {hi ? 'संपर्क' : 'Connect'}
                 </HeadingTag>
 
-                <p className="mt-4 max-w-[520px] text-[14px] leading-relaxed text-white/70 sm:text-[16px]">
+                <p className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-[#4A433B] sm:text-[16.5px]">
                   {hi
                     ? 'जनसंवाद, कार्यक्रम निमंत्रण, मीडिया संवाद या अन्य आधिकारिक संवाद के लिए नीचे दिए गए माध्यमों का उपयोग करें।'
                     : 'For public matters, event invitations, media enquiries or other official communication, use the available contact channels.'}
                 </p>
-
-                {/* Send a message smooth scroll link button */}
-                <a
-                  href="#contact-main"
-                  className="group mt-6 inline-flex items-center gap-3 text-sm font-bold text-white transition-colors hover:text-[#F5660A] sm:mt-7"
-                >
-                  <span>{hi ? 'संदेश भेजें' : 'Send a message'}</span>
-                  <span className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/[0.06] transition-transform duration-300 group-hover:translate-y-1">
-                    <ArrowDown className="h-4 w-4" />
-                  </span>
-                </a>
               </div>
             </SlideIn>
 
@@ -238,8 +234,8 @@ export function ContactSection({ as = 'h1', id, className = '' }: ContactSection
             <SlideIn
               direction="right"
               immediate
-              duration={1.35}
-              distance={100}
+              duration={0.38}
+              distance={48}
               className="relative flex justify-center lg:col-span-6 lg:justify-end"
             >
               <div className="relative aspect-[4/3] w-full max-w-[420px] sm:max-w-[480px] lg:max-w-[520px] xl:max-w-[560px]">
@@ -249,18 +245,12 @@ export function ContactSection({ as = 'h1', id, className = '' }: ContactSection
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,0.45)]"
+                  className="object-contain object-bottom drop-shadow-[0_18px_32px_rgba(21,18,16,0.18)]"
                 />
               </div>
             </SlideIn>
           </div>
         </Container>
-
-        {/* Bottom Tricolor Divider Strip */}
-        <div
-          aria-hidden="true"
-          className="h-[4px] w-full bg-[linear-gradient(90deg,#F5660A_0_33%,#F8F4ED_33%_66%,#138808_66%)]"
-        />
       </section>
 
       {/* =====================================================================
@@ -588,12 +578,6 @@ export function ContactSection({ as = 'h1', id, className = '' }: ContactSection
                     )}
                   </form>
                 )}
-
-                {/* Subtle Tricolor Accent Line at bottom of the card */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-[linear-gradient(90deg,#F5660A_0_33%,transparent_33%_66%,#138808_66%)]"
-                />
               </div>
             </SlideIn>
           </div>

@@ -49,9 +49,10 @@ export function LanguageSwitcher({ locale, className = '' }: LanguageSwitcherPro
       {/* English Link */}
       <Link
         href={englishPath}
+        prefetch
         onClick={() => handleLocaleChange('en')}
         scroll={false}
-        className={`inline-flex min-h-7.5 items-center justify-center px-3 py-1 text-xs font-semibold rounded-full transition-all duration-300 ${
+        className={`inline-flex min-h-7.5 items-center justify-center px-3 py-1 text-xs font-semibold rounded-full transition-all duration-150 ${
           locale === 'en'
             ? 'bg-white text-[var(--navy)] shadow-xs font-bold'
             : 'text-[#6B625A] hover:text-[#151210]'
@@ -65,9 +66,10 @@ export function LanguageSwitcher({ locale, className = '' }: LanguageSwitcherPro
       {/* Hindi Link */}
       <Link
         href={hindiPath}
+        prefetch
         onClick={() => handleLocaleChange('hi')}
         scroll={false}
-        className={`inline-flex min-h-7.5 items-center justify-center px-3 py-1 text-xs font-semibold rounded-full transition-all duration-300 ${
+        className={`inline-flex min-h-7.5 items-center justify-center px-3 py-1 text-xs font-semibold rounded-full transition-all duration-150 ${
           locale === 'hi'
             ? 'bg-white text-[var(--navy)] shadow-xs font-bold'
             : 'text-[#6B625A] hover:text-[#151210]'

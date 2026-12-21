@@ -66,7 +66,7 @@ export function ServiceCards() {
                 </div>
                 <div className="p-6">
                   <h3 className="font-editorial text-2xl font-bold text-[var(--navy)]">{t(c.title)}</h3>
-                  <p className="mt-2 text-sm leading-7 text-[#5d574f]">{t(c.text)}</p>
+                  <p className="mt-2 text-sm leading-[1.65] text-[#5d574f]">{t(c.text)}</p>
                 </div>
               </Link>
             </SlideIn>
@@ -114,7 +114,7 @@ export function NewsSection() {
             </SlideIn>
             <SlideIn direction="right" duration={1.4} className="p-7 md:p-11">
               <h3 className="font-editorial text-[26px] font-bold leading-tight text-[var(--navy)] md:text-[34px]">{t(n.title)}</h3>
-              <p className="mt-4 leading-8 text-[#4a443d]">{t(n.text)}</p>
+              <p className="mt-4 leading-[1.72] text-[#4a443d]">{t(n.text)}</p>
               <blockquote className="mt-6 border-l-4 border-[var(--saffron)] bg-[var(--paper)] p-5">
                 <Quote className="mb-2 h-5 w-5 text-[var(--saffron)]" />
                 <p className="font-editorial text-lg italic leading-relaxed text-[var(--ink)]">{t(n.quote)}</p>

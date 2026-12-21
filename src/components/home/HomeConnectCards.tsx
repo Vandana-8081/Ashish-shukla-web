@@ -149,7 +149,7 @@ export function HomeConnectCards() {
                 <h3 className="font-editorial text-2xl sm:text-[28px] font-bold leading-tight text-[#151210]">
                   {greetingCopy.title}
                 </h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-[#5D574F]">
+                <p className="mt-3 text-[15px] leading-[1.62] text-[#5D574F]">
                   {greetingCopy.description}
                 </p>
 
@@ -239,7 +239,7 @@ export function HomeConnectCards() {
                 <h3 className="font-editorial text-2xl sm:text-[28px] font-bold leading-tight text-[#151210]">
                   {contactCopy.title}
                 </h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-[#5D574F]">
+                <p className="mt-3 text-[15px] leading-[1.62] text-[#5D574F]">
                   {contactCopy.description}
                 </p>
 

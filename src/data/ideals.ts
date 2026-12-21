@@ -51,6 +51,18 @@ const allIdealsCategories: IdealCategory[] = [
         },
       },
       {
+        id: 'yogi-adityanath',
+        name: { en: 'Shri Yogi Adityanath', hi: 'श्री योगी आदित्यनाथ' },
+        years: 'Born 1972',
+        yearsHi: 'जन्म 1972',
+        portrait: '/images/ideals/yogi-adityanath.jpg',
+        portraitAlt: { en: 'Portrait of Shri Yogi Adityanath', hi: 'श्री योगी आदित्यनाथ का चित्र' },
+        description: {
+          hi: 'सुशासन, सुरक्षा और विकास के संकल्प के साथ उत्तर प्रदेश का नेतृत्व कर रहे हैं।',
+          en: 'Leading Uttar Pradesh with a commitment to good governance, security, and development.',
+        },
+      },
+      {
         id: 'ashok-singhal',
         name: { en: 'Shri Ashok Singhal', hi: 'श्री अशोक सिंघल' },
         years: '1926–2015',
@@ -475,7 +487,7 @@ export const idealsCategories: IdealCategory[] = [
   {
     id: 'bjp',
     title: { en: 'Bharatiya Janata Party', hi: 'भारतीय जनता पार्टी' },
-    people: pick('atal-bihari-vajpayee', 'narendra-modi'),
+    people: pick('atal-bihari-vajpayee', 'narendra-modi', 'yogi-adityanath'),
   },
   {
     id: 'nation-builders',

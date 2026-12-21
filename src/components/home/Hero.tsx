@@ -175,7 +175,7 @@ export function Hero() {
             <h1
               key={`hero-heading-main-${slide.id}-${t(slide.heading)}`}
               data-no-split="true"
-              className="hero-name-heading max-w-[1100px] font-editorial font-bold text-[#151210] text-[clamp(38px,10.4vw,58px)] sm:text-[62px] md:text-[74px] lg:text-[clamp(54px,min(5.8vw,11svh),108px)] leading-[1.14] sm:leading-[1.1] tracking-[0.005em]"
+              className="hero-name-heading max-w-[1100px] font-editorial font-bold text-[#151210] text-[clamp(38px,10.4vw,58px)] sm:text-[62px] md:text-[74px] lg:text-[clamp(54px,min(5.8vw,11svh),108px)] leading-[1.06] sm:leading-[1.04] tracking-[-0.02em]"
             >
               <HeroHeadingText text={t(slide.heading)} isNameSlide={slide.id === 'hero-poster'} />
             </h1>
@@ -195,7 +195,7 @@ export function Hero() {
               <p
                 key={`hero-subtitle-main-${slide.id}-${t(slide.subtitle)}`}
                 data-no-split="true"
-                className="mt-2.5 sm:mt-3.5 max-w-[720px] font-editorial text-[20px] sm:text-[19px] md:text-[23px] lg:text-[28px] xl:text-[32px] font-medium sm:font-semibold leading-relaxed text-[#1E1916] whitespace-pre-line tracking-normal"
+                className="mt-2.5 sm:mt-3.5 max-w-[720px] font-editorial text-[20px] sm:text-[19px] md:text-[23px] lg:text-[28px] xl:text-[32px] font-medium sm:font-semibold leading-[1.35] text-[#1E1916] whitespace-pre-line tracking-normal"
               >
                 {t(slide.subtitle)}
               </p>

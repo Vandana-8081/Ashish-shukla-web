@@ -28,9 +28,9 @@ export function SlideIn({
   direction = 'left',
   duration,
   delay = 0,
-  distance = 100,
+  distance = 48,
   immediate = false,
-  once = false,
+  once = true,
   className,
 }: {
   children: ReactNode;
@@ -43,7 +43,9 @@ export function SlideIn({
   className?: string;
 }) {
   const reduceMotion = useReducedMotion();
-  const resolvedDuration = duration ?? (direction === 'right' ? 1.5 : 0.9);
+  const resolvedDuration = Math.min(duration ?? (direction === 'right' ? 0.38 : 0.32), 0.38);
+  const resolvedDelay = Math.min(delay, 0.06);
+  const resolvedDistance = Math.min(distance, 48);
 
   if (reduceMotion) {
     return <div className={className}>{children}</div>;
@@ -51,10 +53,10 @@ export function SlideIn({
 
   const initialOffset =
     direction === 'left'
-      ? { opacity: 0, x: -distance, y: 0 }
+      ? { opacity: 0, x: -resolvedDistance, y: 0 }
       : direction === 'right'
-        ? { opacity: 0, x: distance, y: 0 }
-        : { opacity: 0, x: 0, y: distance };
+        ? { opacity: 0, x: resolvedDistance, y: 0 }
+        : { opacity: 0, x: 0, y: resolvedDistance };
 
   const visibleState = { opacity: 1, x: 0, y: 0 };
 
@@ -63,7 +65,7 @@ export function SlideIn({
       <motion.div
         initial={initialOffset}
         animate={visibleState}
-        transition={{ duration: resolvedDuration, delay, ease: aosEase }}
+        transition={{ duration: resolvedDuration, delay: resolvedDelay, ease: aosEase }}
         className={className}
       >
         {children}
@@ -75,8 +77,8 @@ export function SlideIn({
     <motion.div
       initial={initialOffset}
       whileInView={visibleState}
-      viewport={{ once, amount: 'some', margin: '0px 0px -80px 0px' }}
-      transition={{ duration: resolvedDuration, delay, ease: aosEase }}
+      viewport={{ once, amount: 'some', margin: '0px 0px -15px 0px' }}
+      transition={{ duration: resolvedDuration, delay: resolvedDelay, ease: aosEase }}
       className={className}
     >
       {children}
@@ -88,7 +90,7 @@ export function SlideIn({
 export function Reveal({
   children,
   delay = 0,
-  y = 28,
+  y = 14,
   className,
   as = 'div',
 }: {
@@ -103,8 +105,8 @@ export function Reveal({
     <M
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-70px' }}
-      transition={{ duration: 0.75, delay, ease }}
+      viewport={{ once: true, margin: '-15px' }}
+      transition={{ duration: 0.28, delay: Math.min(delay, 0.06), ease }}
       className={className}
     >
       {children}
@@ -114,11 +116,11 @@ export function Reveal({
 
 export const stagger: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.09 } },
+  show: { transition: { staggerChildren: 0.035 } },
 };
 export const rise: Variants = {
-  hidden: { opacity: 0, y: 26 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease } },
+  hidden: { opacity: 0, y: 14 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.28, ease } },
 };
 
 /** Grid/list whose direct <Item> children rise in one after another. */

@@ -73,9 +73,9 @@ export function HeroPoster({ slide }: { slide: HeroSlide }) {
         </div>
       </div>
 
-      {/* Phones and tablets: single seamless portrait poster framed cleanly above mobile browser bars */}
+      {/* Phones and tablets: real mobile banner cleanly fitted to exact viewport height without scroll */}
       {slide.mobileImage && (
-        <div className="absolute inset-0 overflow-hidden bg-[#FFF8F0] lg:hidden">
+        <div className="hero-mobile-poster-stage absolute inset-0 overflow-hidden bg-[#F8F4ED] lg:hidden">
           <Image
             key={`poster-mobile-bg-${slide.mobileImage}`}
             src={slide.mobileImage}
@@ -88,7 +88,7 @@ export function HeroPoster({ slide }: { slide: HeroSlide }) {
         </div>
       )}
 
-      <div className={`z-10 flex flex-col justify-center ${slide.mobileImage ? 'absolute inset-x-0 top-6 sm:top-10 max-lg:bottom-auto' : 'relative shrink-0 pt-14 sm:pt-20 lg:pt-0'} px-7 sm:px-12 lg:absolute lg:inset-y-0 lg:left-0 lg:w-[64%] xl:w-[60%] lg:py-6 lg:pl-[clamp(56px,7vw,120px)] lg:pr-8`}>
+      <div className={`z-10 flex flex-col justify-center ${slide.mobileImage ? 'absolute inset-x-0 top-20 sm:top-24 max-lg:bottom-auto' : 'relative shrink-0 pt-14 sm:pt-20 lg:pt-0'} px-7 sm:px-12 lg:absolute lg:inset-y-0 lg:left-0 lg:w-[64%] xl:w-[60%] lg:py-6 lg:pl-[clamp(56px,7vw,120px)] lg:pr-8`}>
         {/* Same text design as the other hero slides */}
         {slide.eyebrow && (
           <div className="eyebrow-label hero-eyebrow relative mb-2 sm:mb-3 lg:mb-4 inline-flex w-fit items-center rounded-sm border border-[#F2E4D7] bg-[#FFF9F2] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#B94F0B] shadow-sm sm:px-4 sm:py-2 sm:text-xs">
@@ -99,7 +99,7 @@ export function HeroPoster({ slide }: { slide: HeroSlide }) {
         <h1
           key={`hero-heading-${slide.id}-${t(slide.heading)}`}
           data-no-split="true"
-          className="hero-name-heading max-w-[1100px] font-editorial font-bold text-[#151210] text-[clamp(38px,10.4vw,58px)] sm:text-[62px] md:text-[74px] lg:text-[clamp(54px,min(5.8vw,11svh),108px)] leading-[1.14] sm:leading-[1.1] tracking-[0.005em]"
+          className="hero-name-heading max-w-[1100px] font-editorial font-bold text-[#151210] text-[clamp(38px,10.4vw,58px)] sm:text-[62px] md:text-[74px] lg:text-[clamp(54px,min(5.8vw,11svh),108px)] leading-[1.06] sm:leading-[1.04] tracking-[-0.02em]"
         >
           <HeroHeadingText text={t(slide.heading)} isNameSlide={isNameSlide} />
         </h1>
@@ -118,7 +118,7 @@ export function HeroPoster({ slide }: { slide: HeroSlide }) {
           <p
             key={`hero-subtitle-${slide.id}-${t(slide.subtitle)}`}
             data-no-split="true"
-            className="mt-2 sm:mt-3.5 max-w-[780px] font-editorial text-[clamp(16px,4.4vw,20px)] sm:text-[21px] md:text-[23px] lg:text-[clamp(17px,min(1.85vw,3.6svh),30px)] font-medium sm:font-semibold leading-[1.48] text-[#1E1916] whitespace-pre-line tracking-normal"
+            className="mt-2 sm:mt-3.5 max-w-[780px] font-editorial text-[clamp(16px,4.4vw,20px)] sm:text-[21px] md:text-[23px] lg:text-[clamp(17px,min(1.85vw,3.6svh),30px)] font-medium sm:font-semibold leading-[1.35] text-[#1E1916] whitespace-pre-line tracking-normal"
           >
             {t(slide.subtitle)}
           </p>

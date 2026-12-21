@@ -58,14 +58,14 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
   return (
     <div
-      className={`fixed inset-0 z-50 min-[960px]:hidden transition-all duration-300 ${
+      className={`fixed inset-0 z-50 min-[960px]:hidden transition-all duration-150 ${
         isOpen ? 'pointer-events-auto' : 'pointer-events-none'
       }`}
       aria-hidden={!isOpen}
     >
       {/* Smooth Backdrop */}
       <div
-        className={`fixed inset-0 bg-black/45 backdrop-blur-xs transition-opacity duration-300 ease-out ${
+        className={`fixed inset-0 bg-black/45 backdrop-blur-xs transition-opacity duration-150 ease-out ${
           isOpen ? 'opacity-100' : 'opacity-0'
         }`}
         onClick={onClose}
@@ -74,7 +74,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
       {/* Smooth Sliding Drawer */}
       <div
-        className={`fixed inset-y-0 right-0 max-w-sm w-full bg-[#FAF6EE] shadow-2xl flex flex-col justify-between z-10 overflow-y-auto transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
+        className={`fixed inset-y-0 right-0 max-w-sm w-full bg-[#FAF6EE] shadow-2xl flex flex-col justify-between z-10 overflow-y-auto transition-transform duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
@@ -120,7 +120,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
                 if (!hasChildren) {
                   return (
-                    <Link key={item.id} href={targetHref} onClick={onClose} className={rowClass}>
+                    <Link key={item.id} href={targetHref} prefetch onClick={onClose} className={rowClass}>
                       <span>{t(item.name)}</span>
                       <ArrowRight className="w-4 h-4 opacity-40 transition-transform group-hover:translate-x-0.5" />
                     </Link>
@@ -130,7 +130,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                 return (
                   <div key={item.id} className="rounded-xl overflow-hidden">
                     <div className={rowClass}>
-                      <Link href={targetHref} onClick={onClose} className="flex-1 py-0.5">
+                      <Link href={targetHref} prefetch onClick={onClose} className="flex-1 py-0.5">
                         {t(item.name)}
                       </Link>
                       <button
@@ -141,7 +141,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                         className="w-9 h-9 -mr-1 flex items-center justify-center rounded-lg hover:bg-black/5 active:scale-90 transition-transform"
                       >
                         <ChevronDown
-                          className={`w-4.5 h-4.5 opacity-60 transition-transform duration-300 ${
+                          className={`w-4.5 h-4.5 opacity-60 transition-transform duration-150 ${
                             isExpanded ? 'rotate-180 text-[#F5660A]' : ''
                           }`}
                         />
@@ -153,6 +153,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                           <Link
                             key={sub.path}
                             href={getHref(sub.path)}
+                            prefetch
                             onClick={onClose}
                             className="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#5c544c] hover:text-[var(--navy)] hover:bg-white/90 transition-colors"
                           >
@@ -170,8 +171,9 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             <div className="pt-4">
               <Link
                 href={getHref('/contact')}
+                prefetch
                 onClick={onClose}
-                className="w-full flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-[var(--navy)] text-white font-semibold text-sm hover:bg-[#F5660A] active:scale-98 transition-all duration-300 shadow-sm"
+                className="w-full flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-[var(--navy)] text-white font-semibold text-sm hover:bg-[#F5660A] active:scale-98 transition-all duration-150 shadow-sm"
               >
                 <span>{locale === 'hi' ? 'संपर्क करें' : 'Connect with Ashish Shukla'}</span>
                 <span aria-hidden="true" className="text-base">↗</span>

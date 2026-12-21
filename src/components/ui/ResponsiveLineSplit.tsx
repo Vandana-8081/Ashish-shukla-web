@@ -34,11 +34,11 @@ export function ResponsiveLineSplit({
   as: Component = 'div',
   className = '',
   delay = 0,
-  duration = 1,
-  stagger = 0.1,
+  duration = 0.32,
+  stagger = 0.025,
   scrollTrigger = true,
-  once = false,
-  start = 'top 85%',
+  once = true,
+  start = 'top 94%',
 }: ResponsiveLineSplitProps) {
   const containerRef = useRef<HTMLElement | null>(null);
 
@@ -85,28 +85,26 @@ export function ResponsiveLineSplit({
           return;
         }
 
-        // Wrap each line in a mask container for clean overflow clipping with ample room for accents/matras
+        // Wrap each line in a clean mask container (padding/margin 0 so line spacing stays tight)
         const lineMasks: HTMLElement[] = [];
         splitInstance.lines.forEach((line) => {
           const mask = document.createElement('div');
           mask.className = 'split-line-mask';
           mask.style.overflow = 'hidden';
           mask.style.display = 'block';
-          mask.style.paddingTop = '0.22em';
-          mask.style.marginTop = '-0.22em';
-          mask.style.paddingBottom = '0.28em';
-          mask.style.marginBottom = '-0.28em';
+          mask.style.padding = '0';
+          mask.style.margin = '0';
           line.parentNode?.insertBefore(mask, line);
           mask.appendChild(line);
           lineMasks.push(mask);
         });
 
         const animConfig: gsap.TweenVars = {
-          yPercent: 115,
+          yPercent: 100,
           opacity: 0,
-          duration,
-          stagger,
-          delay,
+          duration: Math.min(duration, 0.38),
+          stagger: Math.min(stagger, 0.035),
+          delay: Math.min(delay, 0.06),
           ease: 'power3.out',
           onComplete: () => {
             lineMasks.forEach((m) => {
@@ -133,8 +131,8 @@ export function ResponsiveLineSplit({
     // Run setup immediately
     setup();
 
-    // Also run setup when fonts finish loading to re-measure exact line breaks
-    if (document.fonts?.ready) {
+    // Only re-split when fonts finish loading if they were not already loaded
+    if (document.fonts && document.fonts.status !== 'loaded') {
       document.fonts.ready.then(() => {
         if (!isDisposed) setup();
       });

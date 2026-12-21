@@ -127,23 +127,23 @@ export function ServicePage() {
           <div className="mb-9 max-w-3xl md:mb-11">
             <SectionHead title={s.chairmanTitle} accent={{ en: 'Nagar Panchayat', hi: 'नगर पंचायत' }} text={s.chairmanText} />
           </div>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
+          <div className="grid max-w-[900px] grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5">
             {s.responsibilities.map((r, i) => (
-              <article key={r.icon + t(r.title)} className="group relative isolate min-h-[320px] overflow-hidden rounded-[26px] border border-[#e7ddd0] bg-[#d8cbbd] sm:min-h-[360px] lg:min-h-[400px]">
+              <article key={r.icon + t(r.title)} className="group relative isolate min-h-[210px] overflow-hidden rounded-[22px] border border-[#e7ddd0] bg-[#d8cbbd] sm:min-h-[235px] lg:min-h-[260px]">
                 <Image
                   src={responsibilityImages[i]}
                   alt={t(r.title)}
                   fill
-                  sizes="(max-width: 767px) 100vw, 50vw"
-                  className="-z-20 object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  sizes="(max-width: 639px) 100vw, 440px"
+                  className="-z-20 object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#101820]/90 via-[#101820]/30 to-[#101820]/5 transition-colors duration-300 group-hover:from-[#101820]/95" />
-                <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
-                  <span className="mb-5 grid h-10 w-10 place-items-center rounded-full border border-white/40 bg-white/10 text-white backdrop-blur-sm">
-                    <StoryIcon name={r.icon} className="h-[18px] w-[18px]" />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#101820]/90 via-[#101820]/35 to-[#101820]/5 transition-colors duration-200 group-hover:from-[#101820]/95" />
+                <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
+                  <span className="mb-3 grid h-8 w-8 place-items-center rounded-full border border-white/40 bg-white/10 text-white backdrop-blur-sm">
+                    <StoryIcon name={r.icon} className="h-4 w-4" />
                   </span>
-                  <h2 className="font-editorial text-2xl font-bold leading-tight sm:text-3xl">{t(r.title)}</h2>
-                  <p className="mt-3 max-w-xl text-sm leading-6 text-white/90 sm:text-base">
+                  <h2 className="font-editorial text-xl font-bold leading-tight sm:text-2xl">{t(r.title)}</h2>
+                  <p className="mt-1.5 max-w-md text-xs leading-5 text-white/90 sm:text-sm sm:leading-5">
                     {t(r.text ?? s.responsibilityDescriptions[i])}
                   </p>
                 </div>

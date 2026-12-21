@@ -19,9 +19,9 @@ export function StoryHero() {
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center pt-10 pb-16 lg:py-20">
           <div className="lg:col-span-7 order-2 lg:order-1">
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease }}
+              transition={{ duration: 0.28, ease }}
               className="eyebrow-label inline-flex items-center gap-2 rounded-full border border-[#F5660A]/30 bg-white px-4 py-1.5 text-xs font-semibold tracking-wide text-[#D45300]"
             >
               <MapPin className="w-3.5 h-3.5" /> {t(storyHero.eyebrow)}
@@ -31,9 +31,9 @@ export function StoryHero() {
                 <motion.span
                   key={i}
                   className={`block ${i === 1 ? 'text-[#F5660A]' : ''}`}
-                  initial={{ opacity: 0, y: 28 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, ease, delay: 0.15 + i * 0.15 }}
+                  transition={{ duration: 0.28, ease, delay: 0.03 + i * 0.04 }}
                 >
                   {t(line)}
                 </motion.span>
@@ -43,7 +43,7 @@ export function StoryHero() {
               className="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-[#6B625A]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.7, duration: 0.7 }}
+              transition={{ delay: 0.08, duration: 0.28 }}
             >
               {t(storyHero.description)}
             </motion.p>
@@ -51,15 +51,15 @@ export function StoryHero() {
               className="mt-3 text-sm font-semibold text-[#151210]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.85 }}
+              transition={{ delay: 0.1, duration: 0.25 }}
             >
               {t(storyHero.roles)}
             </motion.p>
             <motion.div
               className="mt-8 flex flex-wrap gap-3"
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1, duration: 0.6 }}
+              transition={{ delay: 0.12, duration: 0.28 }}
             >
               {storyHero.buttons.map((b) => (
                 <Link
@@ -79,9 +79,9 @@ export function StoryHero() {
 
           <motion.div
             className="lg:col-span-5 order-1 lg:order-2 relative mx-auto w-full max-w-md"
-            initial={{ opacity: 0, scale: 0.96 }}
+            initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, ease }}
+            transition={{ duration: 0.34, ease }}
           >
             <div className="absolute inset-x-6 bottom-0 top-16 rounded-[2.5rem] bg-gradient-to-b from-[#F5660A] to-[#D45300]" />
             <div className="relative aspect-[4/5]">
