@@ -9,7 +9,7 @@ This project deploys as a Cloudflare Worker with static assets through vinext's 
    - `CLOUDFLARE_API_TOKEN`
    - `CLOUDFLARE_ACCOUNT_ID`
 3. In Cloudflare Workers & Pages, open the `ashish-shukla-web` Worker settings and add the application variables and secrets below. Keep credentials as secrets.
-4. Push to `main`, or run **Deploy to Cloudflare Workers** from the repository's Actions tab.
+4. In Workers Builds, leave **Build command** empty and set **Deploy command** to `npm run deploy:vinext`. The deploy script builds and deploys the app itself. Push to `main`, or run **Deploy to Cloudflare Workers** from the repository's Actions tab.
 
 For a local deployment, use Node.js 22.19.0 or newer in the 22.x line, authenticate the Cloudflare CLI with `npx cf auth login`, then run `npm run deploy:vinext`. You can check the Worker config without deploying by running `npx cf workers types`.
 
