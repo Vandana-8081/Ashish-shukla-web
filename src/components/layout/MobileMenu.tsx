@@ -85,9 +85,9 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               <Image
                 src="/logo/logo3.png"
                 alt={dict.brand.name}
-                width={2048}
-                height={677}
-                className="h-11 w-auto max-w-[min(65vw,16rem)] shrink-0 object-contain"
+                width={2177}
+                height={903}
+                className="h-13 w-auto max-w-[min(68vw,17.5rem)] shrink-0 object-contain"
               />
             </Link>
             <button

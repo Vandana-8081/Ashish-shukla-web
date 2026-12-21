@@ -88,16 +88,16 @@ export function Navbar() {
             <Link
               href={`/${locale}`}
               prefetch
-              className="-ml-1 flex items-center gap-2 rounded-lg p-1 transition-transform duration-150 hover:opacity-95 active:scale-98 focus-visible:outline-2 focus-visible:outline-[#F5660A] sm:-ml-2 shrink-0"
+              className="-ml-1 flex items-center gap-2 rounded-lg p-0.5 transition-transform duration-150 hover:opacity-95 active:scale-98 focus-visible:outline-2 focus-visible:outline-[#F5660A] sm:-ml-2 shrink-0"
               aria-label={dict.brand.name}
             >
               <Image
                 src="/logo/logo3.png"
                 alt={dict.brand.name}
-                width={2048}
-                height={677}
+                width={2177}
+                height={903}
                 priority
-                className="h-[38px] w-auto max-w-[min(45vw,11.1rem)] shrink-0 object-contain min-[960px]:h-[40px] min-[960px]:max-w-[11.5rem] min-[1160px]:h-[44px] xl:h-[51px] xl:max-w-[17rem] transition-all duration-300"
+                className="h-[46px] w-auto max-w-[min(52vw,13.5rem)] shrink-0 object-contain min-[960px]:h-[46px] min-[960px]:max-w-[12.5rem] min-[1160px]:h-[52px] xl:h-[58px] xl:max-w-[18.5rem] transition-all duration-200"
               />
             </Link>
 

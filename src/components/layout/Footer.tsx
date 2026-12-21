@@ -60,9 +60,9 @@ export function Footer() {
               <Image
                 src="/logo/logo3.png"
                 alt={dict.brand.name}
-                width={2048}
-                height={677}
-                className="h-20 w-auto max-w-[min(90vw,24rem)] object-contain"
+                width={2177}
+                height={903}
+                className="h-24 w-auto max-w-[min(90vw,26rem)] object-contain"
               />
             </Link>
 
