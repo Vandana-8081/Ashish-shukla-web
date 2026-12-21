@@ -208,14 +208,14 @@ export function ContactSection({ as = 'h1', id, className = '' }: ContactSection
         </div>
 
         <Container size="wide" className="max-md:flex max-md:flex-1 max-md:flex-col">
-          <div className="grid gap-6 pt-24 sm:pt-28 max-md:flex-1 max-md:content-between lg:grid-cols-12 lg:items-end lg:gap-8 lg:pt-8">
+          <div className="grid gap-6 pt-18 sm:pt-22 max-md:flex-1 max-md:content-between lg:grid-cols-12 lg:items-end lg:gap-8 lg:pt-6">
             {/* Left Content */}
             <SlideIn
               direction="left"
               immediate
               duration={0.35}
               distance={48}
-              className="flex items-center py-2 sm:py-4 lg:col-span-6 lg:py-8"
+              className="flex items-center py-2 sm:py-4 lg:col-span-6 lg:self-center lg:pt-4 lg:pb-16"
             >
               <div className="w-full max-w-[580px]">
                 <HeadingTag className="font-editorial text-[clamp(44px,6vw,76px)] font-bold leading-[0.95] tracking-[-0.03em] text-[#151210]">
@@ -236,16 +236,16 @@ export function ContactSection({ as = 'h1', id, className = '' }: ContactSection
               immediate
               duration={0.38}
               distance={48}
-              className="relative flex justify-center lg:col-span-6 lg:justify-end"
+              className="relative flex justify-center lg:col-span-6 lg:self-end lg:justify-end"
             >
-              <div className="relative aspect-[4/3] w-full max-w-[420px] sm:max-w-[480px] lg:max-w-[520px] xl:max-w-[560px]">
+              <div className="relative aspect-[6/5] min-h-[330px] w-[112%] -mx-[6%] sm:min-h-[380px] md:mx-0 md:aspect-[4/3] md:min-h-0 md:w-full md:max-w-[480px] lg:max-w-[520px] xl:max-w-[560px]">
                 <Image
                   src="/images/contact/ashish-contact.png"
                   alt="Ashish Shukla"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-contain object-bottom drop-shadow-[0_18px_32px_rgba(21,18,16,0.18)]"
+                  className="object-contain object-bottom md:drop-shadow-[0_14px_26px_rgba(21,18,16,0.14)]"
                 />
               </div>
             </SlideIn>

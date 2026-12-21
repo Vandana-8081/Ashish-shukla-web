@@ -121,10 +121,10 @@ export function Timeline({ showHead = true }: { showHead?: boolean }) {
             return (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, x: left ? -48 : 48 }}
+                initial={{ opacity: 0, x: left ? -28 : 28 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 'some', margin: '0px 0px -15px 0px' }}
-                transition={{ duration: 0.34, ease: [0.25, 0.1, 0.25, 1] }}
+                viewport={{ once: true, amount: 'some', margin: '80px 0px 20px 0px' }}
+                transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                 className="relative pb-10 pl-14 md:grid md:grid-cols-2 md:gap-16 md:pl-0"
               >
                 <span className="ed-pulse absolute left-[18px] top-6 z-10 h-3 w-3 -translate-x-1/2 rounded-full bg-[var(--saffron)] md:left-1/2">

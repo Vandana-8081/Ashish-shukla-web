@@ -101,13 +101,13 @@ export function LineSplitScrollManager() {
 
           const st = ScrollTrigger.create({
             trigger: target,
-            start: 'top 94%',
+            start: 'top 98%',
             toggleActions: 'play none none none',
             animation: gsap.from(split.lines, {
-              yPercent: 100,
+              yPercent: 70,
               opacity: 0,
-              duration: 0.32,
-              stagger: 0.03,
+              duration: 0.24,
+              stagger: 0.02,
               ease: 'power3.out',
               onComplete: () => {
                 lineMasks.forEach((m) => {
@@ -130,11 +130,11 @@ export function LineSplitScrollManager() {
       initAll();
     });
 
-    // Only re-split once custom fonts finish loading if they were not already loaded
+    // Refresh trigger positions without re-hiding already-rendered lines when web fonts finish loading
     if (document.fonts && document.fonts.status !== 'loaded') {
       document.fonts.ready.then(() => {
         if (!isDisposed) {
-          initAll();
+          ScrollTrigger.refresh();
         }
       });
     }

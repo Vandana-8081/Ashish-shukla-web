@@ -199,7 +199,7 @@ export function GalleryTabs() {
                   opacity,
                   rotateY: reduceMotion || offset === 0 ? 0 : offset < 0 ? 9 : -9,
                 }}
-                transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 150, damping: 24, mass: 0.8 }}
+                transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 340, damping: 28, mass: 0.6 }}
                 style={{ zIndex: 20 - distance, transformOrigin: 'center center' }}
                 className={`gallery-card absolute left-1/2 top-1/2 block -translate-x-1/2 overflow-hidden rounded-[22px] border bg-[#ddd5c8] text-left shadow-[0_20px_55px_rgba(16,24,31,.18)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5660A] ${distance === 0 ? 'border-[#E85D04]' : 'border-white/70'}`}
               >

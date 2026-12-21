@@ -34,11 +34,11 @@ export function ResponsiveLineSplit({
   as: Component = 'div',
   className = '',
   delay = 0,
-  duration = 0.32,
-  stagger = 0.025,
+  duration = 0.24,
+  stagger = 0.018,
   scrollTrigger = true,
   once = true,
-  start = 'top 94%',
+  start = 'top 98%',
 }: ResponsiveLineSplitProps) {
   const containerRef = useRef<HTMLElement | null>(null);
 
@@ -100,11 +100,11 @@ export function ResponsiveLineSplit({
         });
 
         const animConfig: gsap.TweenVars = {
-          yPercent: 100,
+          yPercent: 70,
           opacity: 0,
-          duration: Math.min(duration, 0.38),
-          stagger: Math.min(stagger, 0.035),
-          delay: Math.min(delay, 0.06),
+          duration: Math.min(duration, 0.26),
+          stagger: Math.min(stagger, 0.022),
+          delay: Math.min(delay, 0.03),
           ease: 'power3.out',
           onComplete: () => {
             lineMasks.forEach((m) => {
@@ -131,10 +131,10 @@ export function ResponsiveLineSplit({
     // Run setup immediately
     setup();
 
-    // Only re-split when fonts finish loading if they were not already loaded
+    // Refresh ScrollTrigger positions once fonts settle without re-hiding visible text
     if (document.fonts && document.fonts.status !== 'loaded') {
       document.fonts.ready.then(() => {
-        if (!isDisposed) setup();
+        if (!isDisposed) ScrollTrigger.refresh();
       });
     }
 

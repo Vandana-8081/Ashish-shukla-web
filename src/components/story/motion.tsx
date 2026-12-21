@@ -12,8 +12,8 @@ import {
   type Variants,
 } from 'framer-motion';
 
-const ease = [0.2, 0.8, 0.2, 1] as const;
-const aosEase = [0.25, 0.1, 0.25, 1] as const;
+const ease = [0.16, 1, 0.3, 1] as const;
+const aosEase = [0.16, 1, 0.3, 1] as const;
 
 export type SlideDirection = 'left' | 'right' | 'up';
 
@@ -28,7 +28,7 @@ export function SlideIn({
   direction = 'left',
   duration,
   delay = 0,
-  distance = 48,
+  distance = 28,
   immediate = false,
   once = true,
   className,
@@ -43,9 +43,9 @@ export function SlideIn({
   className?: string;
 }) {
   const reduceMotion = useReducedMotion();
-  const resolvedDuration = Math.min(duration ?? (direction === 'right' ? 0.38 : 0.32), 0.38);
-  const resolvedDelay = Math.min(delay, 0.06);
-  const resolvedDistance = Math.min(distance, 48);
+  const resolvedDuration = Math.min(duration ?? (direction === 'right' ? 0.26 : 0.22), 0.26);
+  const resolvedDelay = Math.min(delay, 0.03);
+  const resolvedDistance = Math.min(distance, 28);
 
   if (reduceMotion) {
     return <div className={className}>{children}</div>;
@@ -77,7 +77,7 @@ export function SlideIn({
     <motion.div
       initial={initialOffset}
       whileInView={visibleState}
-      viewport={{ once, amount: 'some', margin: '0px 0px -15px 0px' }}
+      viewport={{ once, amount: 'some', margin: '100px 0px 40px 0px' }}
       transition={{ duration: resolvedDuration, delay: resolvedDelay, ease: aosEase }}
       className={className}
     >
@@ -90,7 +90,7 @@ export function SlideIn({
 export function Reveal({
   children,
   delay = 0,
-  y = 14,
+  y = 10,
   className,
   as = 'div',
 }: {
@@ -105,8 +105,8 @@ export function Reveal({
     <M
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-15px' }}
-      transition={{ duration: 0.28, delay: Math.min(delay, 0.06), ease }}
+      viewport={{ once: true, margin: '80px 0px 20px 0px' }}
+      transition={{ duration: 0.22, delay: Math.min(delay, 0.03), ease }}
       className={className}
     >
       {children}
@@ -116,11 +116,11 @@ export function Reveal({
 
 export const stagger: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.035 } },
+  show: { transition: { staggerChildren: 0.02 } },
 };
 export const rise: Variants = {
-  hidden: { opacity: 0, y: 14 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.28, ease } },
+  hidden: { opacity: 0, y: 10 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.22, ease } },
 };
 
 /** Grid/list whose direct <Item> children rise in one after another. */

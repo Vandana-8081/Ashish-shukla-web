@@ -30,17 +30,13 @@ export function SiteMotion() {
     const intersectionObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          // Very tall elements (e.g. a whole page wrapper) can never reach a 12%
-          // ratio, so also reveal once a quarter of the viewport is covered.
-          const coversViewport =
-            entry.intersectionRect.height >= window.innerHeight * 0.25;
-          if (entry.isIntersecting && (entry.intersectionRatio >= 0.12 || coversViewport)) {
+          if (entry.isIntersecting) {
             entry.target.setAttribute('data-site-visible', '');
             intersectionObserver.unobserve(entry.target);
           }
         });
       },
-      { threshold: [0, 0.01, 0.04], rootMargin: '80px 0px 40px 0px' },
+      { threshold: 0.01, rootMargin: '140px 0px 80px 0px' },
     );
 
     const observeElements = (root: ParentNode) => {
