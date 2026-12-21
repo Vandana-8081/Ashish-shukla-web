@@ -11,3 +11,5 @@ images - Shortcut.lnk
 *.log
 .env*
 !.env.example
+.vinext/
+.cloudflare/
