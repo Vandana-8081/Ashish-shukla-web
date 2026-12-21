@@ -182,7 +182,7 @@ export function ContactSection({ as = 'h1', id, className = '' }: ContactSection
       {/* =====================================================================
           1. HERO SECTION - Warm Cream Saffron Wave Banner (Desktop & Mobile)
       ====================================================================== */}
-      <section className="relative isolate overflow-hidden border-b border-[#E8E2D8] bg-[#FAF3E8] text-[#151210]">
+      <section className="relative isolate overflow-hidden border-b border-[#E8E2D8] bg-[#FAF3E8] text-[#151210] max-md:flex max-md:min-h-[calc(100svh-3.5625rem)] max-md:flex-col max-md:justify-end">
         {/* Desktop Banner Background */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 hidden md:block">
           <Image
@@ -195,7 +195,7 @@ export function ContactSection({ as = 'h1', id, className = '' }: ContactSection
           />
         </div>
 
-        {/* Mobile Banner Background */}
+        {/* Mobile Banner Background (preserves both top & bottom saffron waves) */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 md:hidden">
           <Image
             src="/images/contact/contact-banner-mobile.jpg"
@@ -203,26 +203,26 @@ export function ContactSection({ as = 'h1', id, className = '' }: ContactSection
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-fill"
           />
         </div>
 
-        <Container size="wide">
-          <div className="grid gap-6 pt-14 sm:pt-16 lg:grid-cols-12 lg:items-end lg:gap-8 lg:pt-8">
+        <Container size="wide" className="max-md:flex max-md:flex-1 max-md:flex-col">
+          <div className="grid gap-6 pt-24 sm:pt-28 max-md:flex-1 max-md:content-between lg:grid-cols-12 lg:items-end lg:gap-8 lg:pt-8">
             {/* Left Content */}
             <SlideIn
               direction="left"
               immediate
               duration={0.35}
               distance={48}
-              className="flex items-center py-4 sm:py-6 lg:col-span-6 lg:py-8"
+              className="flex items-center py-2 sm:py-4 lg:col-span-6 lg:py-8"
             >
-              <div className="max-w-[580px]">
+              <div className="w-full max-w-[580px]">
                 <HeadingTag className="font-editorial text-[clamp(44px,6vw,76px)] font-bold leading-[0.95] tracking-[-0.03em] text-[#151210]">
                   {hi ? 'संपर्क' : 'Connect'}
                 </HeadingTag>
 
-                <p className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-[#4A433B] sm:text-[16.5px]">
+                <p className="mt-4 max-w-[520px] text-justify text-[15px] leading-relaxed text-[#4A433B] sm:text-[16.5px]">
                   {hi
                     ? 'जनसंवाद, कार्यक्रम निमंत्रण, मीडिया संवाद या अन्य आधिकारिक संवाद के लिए नीचे दिए गए माध्यमों का उपयोग करें।'
                     : 'For public matters, event invitations, media enquiries or other official communication, use the available contact channels.'}
@@ -283,7 +283,7 @@ export function ContactSection({ as = 'h1', id, className = '' }: ContactSection
                 )}
               </h2>
 
-              <p className="mt-4 max-w-[420px] text-[14px] leading-relaxed text-[#4A433D] md:text-[15px]">
+              <p className="mt-4 max-w-[420px] text-justify text-[14px] leading-relaxed text-[#4A433D] md:text-[15px]">
                 {hi
                   ? 'सार्वजनिक विषयों, कार्यक्रमों और औपचारिक संवाद के लिए नीचे दिए गए माध्यमों का उपयोग करें।'
                   : 'Use the contact channels below for public matters, programmes and formal communication.'}
