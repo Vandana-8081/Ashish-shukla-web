@@ -395,9 +395,16 @@ html:not(:lang(hi)) .hero-name-heading {
   transform-origin: left center;
 }
 
-/* Full hero banner fits cleanly above mobile bottom bar on initial load without scroll or next-section text peeking */
+/* Full hero banner fills 100% of initial mobile screen height cleanly below navbar */
 .hero-viewport-fit {
-  height: calc(100svh - 3.5625rem - clamp(44px, 6.5svh, 54px));
+  height: calc(100svh - 3.5625rem);
+}
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 639px) {
+    .hero-viewport-fit {
+      height: calc(100svh - 3.5625rem - 52px);
+    }
+  }
 }
 @media (min-width: 640px) {
   .hero-viewport-fit {
