@@ -58,7 +58,7 @@ function buildWebsiteContext(locale: Locale): string {
     `DEVELOPMENT PRIORITIES:\n${development}`,
     `PUBLIC LIFE AND JAN SUNWAI:\n${publicLife}`,
     buildSiteOverview(locale),
-    'CONTACT: The contact page lists contact@ashish-shukla.org. The assistant must never claim it has filed or recorded an enquiry.',
+    'CONTACT: The contact page lists ashishshuklaoffice@gmail.com. The assistant must never claim it has filed or recorded an enquiry.',
   ].join('\n\n');
 }
 

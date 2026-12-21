@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
-import { pageMetadata } from '@/lib/seo';
+import type { Locale } from '@/types';
+import { seoMetadataForPage } from '@/lib/seo';
 import { IdealsPage } from '@/components/ideals/IdealsPage';
+import { PageSeoBlock } from '@/components/seo/PageSeoBlock';
 
 export async function generateMetadata({
   params,
@@ -8,18 +10,20 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const isHindi = locale === 'hi';
-
-  return pageMetadata({
-    locale,
-    path: '/ideals',
-    title: isHindi ? 'हमारे आदर्श' : 'Our Ideals',
-    description: isHindi
-      ? 'उन व्यक्तित्वों का परिचय जो आशीष शुक्ला के सार्वजनिक जीवन को प्रेरणा और मार्गदर्शन देते हैं।'
-      : 'Meet the people who inspire and guide the public life and ideals of Ashish Shukla.',
-  });
+  return seoMetadataForPage(locale, 'ideals');
 }
 
-export default function IdealsRoute() {
-  return <IdealsPage />;
+export default async function IdealsRoute({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const lang: Locale = locale === 'hi' ? 'hi' : 'en';
+  return (
+    <>
+      <IdealsPage />
+      <PageSeoBlock locale={lang} pageKey="ideals" />
+    </>
+  );
 }

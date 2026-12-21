@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useLanguage } from '@/lib/languageContext';
-import { LoaderCircle, MessageCircle, Send, Sparkles, X } from 'lucide-react';
+import { LoaderCircle, MessageSquareText, Send, X } from 'lucide-react';
 
 interface ChatMessage {
   role: 'user' | 'assistant';
@@ -18,12 +18,24 @@ export function AssistantWidget() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    const handleLightbox = (e: Event) => {
+      const customEvent = e as CustomEvent<{ open: boolean }>;
+      setIsLightboxOpen(Boolean(customEvent.detail?.open));
+    };
+    window.addEventListener('lightbox-toggle', handleLightbox);
+    return () => window.removeEventListener('lightbox-toggle', handleLightbox);
+  }, []);
+
+  useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
   }, [messages, loading, open]);
+
+  if (isLightboxOpen) return null;
 
   const sendMessage = async (value: string) => {
     const text = value.trim();
@@ -79,15 +91,10 @@ export function AssistantWidget() {
           aria-label={hi ? 'आशीष सहायक चैट' : 'Ashish assistant chat'}
           className="fixed bottom-24 right-4 z-50 flex h-[min(620px,calc(100dvh-8rem))] w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-[#d9d1c5] bg-[var(--paper)] shadow-[var(--shadow-deep)] sm:bottom-24 sm:right-6"
         >
-          <header className="flex items-center justify-between gap-3 border-b border-white/10 bg-[var(--navy-deep)] px-4 py-4 text-white">
-            <div className="flex min-w-0 items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--saffron)] text-white">
-                <Sparkles className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <div className="min-w-0">
-                <h2 className="truncate font-semibold">{hi ? 'आशीष सहायक' : 'Ashish Assistant'}</h2>
-                <p className="text-xs text-white/70">{hi ? 'हिंदी और English में पूछें' : 'Ask in Hindi or English'}</p>
-              </div>
+          <header className="flex items-center justify-between gap-3 border-b border-white/10 bg-[var(--navy-deep)] px-5 py-4 text-white">
+            <div className="min-w-0">
+              <h2 className="truncate font-semibold">{hi ? 'आशीष सहायक' : 'Ashish Assistant'}</h2>
+              <p className="text-xs text-white/70">{hi ? 'हिंदी और English में पूछें' : 'Ask in Hindi or English'}</p>
             </div>
             <button type="button" onClick={() => setOpen(false)} aria-label={hi ? 'चैट बंद करें' : 'Close chat'} className="flex h-9 w-9 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5660A]">
               <X className="h-5 w-5" aria-hidden="true" />
@@ -158,7 +165,7 @@ export function AssistantWidget() {
         aria-expanded={open}
         className={`fixed bottom-4 right-4 z-50 group flex h-12 items-center justify-center rounded-full bg-[#F5660A] px-3 text-white shadow-xl transition-[transform,opacity,background-color] duration-300 hover:scale-105 hover:bg-[#D45300] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5660A] sm:bottom-6 sm:right-6 sm:h-14 sm:px-4`}
       >
-        {open ? <X className="h-6 w-6" aria-hidden="true" /> : <MessageCircle className="h-6 w-6" aria-hidden="true" />}
+        {open ? <X className="h-6 w-6" aria-hidden="true" /> : <MessageSquareText className="h-6 w-6" aria-hidden="true" />}
         {!open && (
           <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold opacity-0 transition-[max-width,opacity,margin] duration-300 group-hover:ml-2 group-hover:max-w-[11rem] group-hover:opacity-100 group-focus-visible:ml-2 group-focus-visible:max-w-[11rem] group-focus-visible:opacity-100 sm:text-base">
             {hi ? 'सहायक से पूछें' : 'Ask Assistant'}

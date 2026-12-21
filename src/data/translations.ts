@@ -3,11 +3,11 @@ import type { Locale } from '@/types';
 export const translations = {
   en: {
     meta: {
-      siteTitle: 'Ashish Shukla - Official Profile & Public Service',
+      siteTitle: 'Ashish Shukla (Rinku) - Bhagwantnagar Public Service',
       siteDescription:
-        'Official public profile website of Ashish Shukla. Life journey, public service, community engagement, development priorities, and initiatives for 166-Bhagwant Nagar (Unnao).',
+        'Official profile of Ashish Shukla (Rinku), Chairman of Bhagwantnagar Nagar Panchayat, Unnao — public service, roads, sanitation, and citizen outreach.',
       keywords:
-        'Ashish Shukla, Bhagwant Nagar, Unnao, Public Service, Jan Sunwai, Rural Development, Uttar Pradesh',
+        'Ashish Shukla, Ashish Shukla Rinku, Bhagwantnagar, Unnao, Public Service, Jan Sunwai, Rural Development, Uttar Pradesh',
     },
     brand: {
       name: 'Ashish Shukla',
@@ -196,11 +196,11 @@ export const translations = {
 
   hi: {
     meta: {
-      siteTitle: 'आशीष शुक्ला - आधिकारिक प्रोफाइल एवं जनसेवा',
+      siteTitle: 'आशीष शुक्ला (रिंकू) - भगवंतनगर जनसेवा एवं विकास',
       siteDescription:
-        'आशीष शुक्ला का आधिकारिक सार्वजनिक मंच। जीवन यात्रा, जनसेवा, सामुदायिक सहभागिता, विकास प्राथमिकताएं एवं १६६-भगवंत नगर (उन्नाव) हेतु संकल्प।',
+        'नगर पंचायत भगवंतनगर (उन्नाव) के अध्यक्ष आशीष शुक्ला (रिंकू) का आधिकारिक पोर्टल — जनसेवा, सड़क, स्वच्छता, स्ट्रीट लाइट व जनसंवाद पहलें देखें।',
       keywords:
-        'आशीष शुक्ला, भगवंत नगर, उन्नाव, जनसेवा, जनसुनवाई, ग्रामीण विकास, उत्तर प्रदेश',
+        'आशीष शुक्ला, आशीष शुक्ला रिंकू, भगवंत नगर, उन्नाव, जनसेवा, जनसुनवाई, ग्रामीण विकास, उत्तर प्रदेश',
     },
     brand: {
       name: 'आशीष शुक्ला',

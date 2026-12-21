@@ -232,7 +232,7 @@ html:lang(hi) h1:not(.hero-name-heading) {
   padding-top: 0.08em;
   line-height: 1.24;
 }
-html:lang(hi) h1.hero-name-heading {
+html:lang(hi) .hero-name-heading {
   font-size: clamp(50px, min(6vw, 11.5svh), 96px) !important;
   padding-top: 0.06em;
   line-height: 1.12 !important;
@@ -244,7 +244,7 @@ html:lang(hi) h2 {
 }
 @media (max-width: 640px) {
   html:lang(hi) h1:not(.hero-name-heading) { font-size: clamp(30px, 8.5vw, 40px) !important; line-height: 1.24; }
-  html:lang(hi) h1.hero-name-heading { font-size: clamp(38px, 10.2vw, 56px) !important; line-height: 1.14 !important; }
+  html:lang(hi) .hero-name-heading { font-size: clamp(38px, 10.2vw, 56px) !important; line-height: 1.14 !important; }
   html:lang(hi) h2 { font-size: clamp(26px, 6.2vw, 34px) !important; line-height: 1.24; }
 }
 /* Hindi body text uses Karma across every Hindi page and component. */

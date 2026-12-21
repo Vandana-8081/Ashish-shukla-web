@@ -30,11 +30,11 @@ const karma = Karma({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Ashish Shukla - Official Profile & Public Service',
+    default: 'Ashish Shukla (Rinku) - Bhagwantnagar Public Service',
     template: '%s | Ashish Shukla',
   },
   description:
-    'Official public profile website of Ashish Shukla. Life journey, public service, community engagement, development priorities, and initiatives for Bhagwant Nagar.',
+    'Official profile of Ashish Shukla (Rinku), Chairman of Bhagwantnagar Nagar Panchayat, Unnao — public service, roads, sanitation, and citizen outreach.',
   keywords: [
     'Ashish Shukla',
     'Bhagwant Nagar',

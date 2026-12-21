@@ -36,9 +36,16 @@ export function HeroHeadingText({ text, isNameSlide }: { text: string; isNameSli
 }
 
 /** Poster hero slide: full-width image with the usual hero text laid over its empty left side. */
-export function HeroPoster({ slide }: { slide: HeroSlide }) {
+export function HeroPoster({
+  slide,
+  isPrimaryHeading = false,
+}: {
+  slide: HeroSlide;
+  isPrimaryHeading?: boolean;
+}) {
   const { t, getHref, dict } = useLanguage();
   const isNameSlide = slide.id === 'hero-poster';
+  const HeadingTag = isPrimaryHeading ? 'h1' : 'h2';
 
   return (
     <div className="relative flex h-full w-full flex-col overflow-hidden bg-[#F8F4ED]">
@@ -96,13 +103,13 @@ export function HeroPoster({ slide }: { slide: HeroSlide }) {
           </div>
         )}
 
-        <h1
+        <HeadingTag
           key={`hero-heading-${slide.id}-${t(slide.heading)}`}
           data-no-split="true"
           className="hero-name-heading max-w-[1100px] font-editorial font-bold text-[#151210] text-[clamp(38px,10.4vw,58px)] sm:text-[62px] md:text-[74px] lg:text-[clamp(54px,min(5.8vw,11svh),108px)] leading-[1.06] sm:leading-[1.04] tracking-[-0.02em]"
         >
           <HeroHeadingText text={t(slide.heading)} isNameSlide={isNameSlide} />
-        </h1>
+        </HeadingTag>
 
         {slide.nickname && (
           <p

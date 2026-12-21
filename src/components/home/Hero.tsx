@@ -75,9 +75,9 @@ export function Hero() {
           onSlideChange={(swiper) => setCurrentSlide(swiper.realIndex)}
           className="hero-swiper !absolute !inset-0 !h-full"
         >
-          {heroSlides.map((heroSlide) => (
+          {heroSlides.map((heroSlide, index) => (
             <SwiperSlide key={heroSlide.id}>
-              <HeroPoster slide={heroSlide} />
+              <HeroPoster slide={heroSlide} isPrimaryHeading={index === 0} />
             </SwiperSlide>
           ))}
         </Swiper>

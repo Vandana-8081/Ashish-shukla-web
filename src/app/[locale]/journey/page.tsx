@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
-import { pageMetadata } from '@/lib/seo';
+import type { Locale } from '@/types';
+import { seoMetadataForPage } from '@/lib/seo';
 import { JourneyIntro } from '@/components/story/JourneyExtra';
 import { Chapters } from '@/components/story/Chapters';
 import { NextChapter, Closing } from '@/components/story/Sections';
 import { Timeline } from '@/components/story/Blocks';
+import { PageSeoBlock } from '@/components/seo/PageSeoBlock';
 import { chapters } from '@/data/story';
 
 export async function generateMetadata({
@@ -12,18 +14,16 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  return pageMetadata({
-    locale,
-    path: '/journey',
-    title: locale === 'hi' ? 'जीवन की यात्रा' : 'The Journey',
-    description:
-      locale === 'hi'
-        ? 'आशीष शुक्ला की सार्वजनिक यात्रा जनसंपर्क, नागरिकों की समस्याओं को समझने और भगवंतनगर के विकास के प्रति प्रतिबद्धता पर केंद्रित है।'
-        : 'From Bhagwant Nagar to Kanpur — and back: the life journey of Ashish Shukla, Chairman of Bhagwantnagar Nagar Panchayat, Unnao.',
-  });
+  return seoMetadataForPage(locale, 'journey');
 }
 
-export default function JourneyPage() {
+export default async function JourneyPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const lang: Locale = locale === 'hi' ? 'hi' : 'en';
   return (
     <>
       <JourneyIntro />
@@ -31,6 +31,7 @@ export default function JourneyPage() {
       <Chapters items={chapters} />
       <NextChapter />
       <Closing />
+      <PageSeoBlock locale={lang} pageKey="journey" />
     </>
   );
 }

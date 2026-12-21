@@ -1,16 +1,16 @@
 import type { Metadata } from 'next';
-import { pageMetadata } from '@/lib/seo';
+import { seoMetadataForPage } from '@/lib/seo';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Container } from '@/components/ui/Container';
 import { IdeaCard } from '@/components/development/IdeasParts';
+import { PageSeoBlock } from '@/components/seo/PageSeoBlock';
 import { ideaArticles, ideasIntro } from '@/data/ideas';
 import type { Locale } from '@/types';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const l: Locale = locale === 'hi' ? 'hi' : 'en';
-  return pageMetadata({ locale: l, path: '/development/ideas', title: ideasIntro.ideasHeading[l], description: ideasIntro.ideasIntro[l] });
+  return seoMetadataForPage(locale, 'ideas');
 }
 
 export default async function IdeasPage({
@@ -76,6 +76,8 @@ export default async function IdeasPage({
           </ul>
         </Container>
       </section>
+
+      <PageSeoBlock locale={locale} pageKey="ideas" />
     </main>
   );
 }

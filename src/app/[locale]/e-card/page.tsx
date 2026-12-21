@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
-import { pageMetadata } from '@/lib/seo';
+import type { Locale } from '@/types';
+import { seoMetadataForPage } from '@/lib/seo';
 import { EcardMaker } from '@/components/ecard/EcardMaker';
 import { Container } from '@/components/ui/Container';
+import { PageSeoBlock } from '@/components/seo/PageSeoBlock';
 import { ecardStrings as s } from '@/data/ecard';
 
 export async function generateMetadata({
@@ -10,13 +12,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const lang = locale === 'hi' ? 'hi' : 'en';
-  return pageMetadata({
-    locale,
-    path: '/e-card',
-    title: s.heading[lang],
-    description: s.intro[lang],
-  });
+  return seoMetadataForPage(locale, 'ecard');
 }
 
 export default async function EcardPage({
@@ -40,9 +36,10 @@ export default async function EcardPage({
           </div>
         </Container>
       </header>
-      <Container size="wide" className="pt-10 sm:pt-14">
+      <Container size="wide" className="py-10 sm:py-14">
         <EcardMaker />
       </Container>
+      <PageSeoBlock locale={lang} pageKey="ecard" />
     </div>
   );
 }

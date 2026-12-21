@@ -1,18 +1,18 @@
 import type { Metadata } from 'next';
-import { pageMetadata } from '@/lib/seo';
+import { seoMetadataForPage } from '@/lib/seo';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Container } from '@/components/ui/Container';
 import { JourneyStatCard } from '@/components/development/IdeasParts';
+import { PageSeoBlock } from '@/components/seo/PageSeoBlock';
 import { ideasIntro } from '@/data/ideas';
 import { journeyPage, journeyStats } from '@/data/journey-stats';
 import type { Locale } from '@/types';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const l: Locale = locale === 'hi' ? 'hi' : 'en';
-  return pageMetadata({ locale: l, path: '/development/journey', title: journeyPage.title[l], description: journeyPage.subtitle[l] });
+  return seoMetadataForPage(locale, 'devJourney');
 }
 
 export default async function JourneyPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -77,6 +77,8 @@ export default async function JourneyPage({ params }: { params: Promise<{ locale
         ))}
 
       </Container>
+
+      <PageSeoBlock locale={locale} pageKey="devJourney" />
     </main>
   );
 }

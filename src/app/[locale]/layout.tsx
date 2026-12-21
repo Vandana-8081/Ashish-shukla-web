@@ -6,6 +6,7 @@ import { LanguageProvider } from '@/lib/languageContext';
 import { LocaleDocumentLanguage } from '@/components/layout/LocaleDocumentLanguage';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { AssistantWidget } from '@/components/layout/AssistantWidget';
 import { LineSplitScrollManager } from '@/components/layout/LineSplitScrollManager';
 import { ScrollProgress } from '@/components/story/motion';
 import { getDictionary } from '@/data/translations';
@@ -104,16 +105,21 @@ export default async function LocaleLayout({
         '@type': 'Person',
         '@id': `${SITE_URL}/#person`,
         name: dict.brand.name,
-        alternateName: validLocale === 'hi' ? 'रिंकू' : 'Rinku',
+        alternateName: validLocale === 'hi' ? ['रिंकू', 'आशीष शुक्ला रिंकू'] : ['Rinku', 'Ashish Shukla Rinku'],
         description: dict.meta.siteDescription,
         url: pageUrl,
+        mainEntityOfPage: pageUrl,
         image: `${SITE_URL}${OG_IMAGE}`,
         jobTitle:
           validLocale === 'hi'
             ? 'अध्यक्ष, नगर पंचायत भगवंतनगर'
-            : 'President, Bhagwantnagar Nagar Panchayat',
+            : 'Chairman, Bhagwantnagar Nagar Panchayat',
         birthDate: '1980-02-26',
         nationality: 'IN',
+        homeLocation: {
+          '@type': 'Place',
+          name: 'Bhagwantnagar, Unnao, Uttar Pradesh, India',
+        },
         alumniOf: {
           '@type': 'EducationalOrganization',
           name: 'R. R. B. N. Inter College, Bhagwant Nagar, Unnao',
@@ -152,6 +158,15 @@ export default async function LocaleLayout({
         areaServed: { '@type': 'AdministrativeArea', name: 'Bhagwant Nagar, Unnao, Uttar Pradesh' },
       },
       {
+        '@type': 'ProfilePage',
+        '@id': `${SITE_URL}/#profilepage`,
+        url: pageUrl,
+        name: dict.meta.siteTitle,
+        inLanguage: validLocale === 'hi' ? 'hi-IN' : 'en-IN',
+        mainEntity: { '@id': `${SITE_URL}/#person` },
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+      },
+      {
         '@type': 'WebSite',
         '@id': `${SITE_URL}/#website`,
         url: SITE_URL,
@@ -176,6 +191,7 @@ export default async function LocaleLayout({
         {children}
       </main>
       <Footer />
+      <AssistantWidget />
     </LanguageProvider>
   );
 }

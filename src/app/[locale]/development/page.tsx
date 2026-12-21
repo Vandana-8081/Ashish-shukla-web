@@ -1,18 +1,18 @@
 import type { Metadata } from 'next';
-import { pageMetadata } from '@/lib/seo';
+import { seoMetadataForPage } from '@/lib/seo';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, Route, GraduationCap, HeartPulse, Droplet, MessageSquare } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { IdeaCard, JourneyStatCard } from '@/components/development/IdeasParts';
+import { PageSeoBlock } from '@/components/seo/PageSeoBlock';
 import { areaPriorities, ideaArticles, ideasIntro, ourApproach } from '@/data/ideas';
 import { journeyStats } from '@/data/journey-stats';
 import type { Locale } from '@/types';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const l: Locale = locale === 'hi' ? 'hi' : 'en';
-  return pageMetadata({ locale: l, path: '/development', title: ideasIntro.title[l], description: ideasIntro.subtitle[l] });
+  return seoMetadataForPage(locale, 'development');
 }
 
 export default async function DevelopmentPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -107,6 +107,8 @@ export default async function DevelopmentPage({ params }: { params: Promise<{ lo
           </div>
         </section>
       </Container>
+
+      <PageSeoBlock locale={locale} pageKey="development" />
     </main>
   );
 }
