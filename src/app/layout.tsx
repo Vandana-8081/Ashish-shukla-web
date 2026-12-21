@@ -52,8 +52,8 @@ export const metadata: Metadata = {
   publisher: 'Ashish Shukla Public Office',
   openGraph: {
     type: 'website',
-    locale: 'hi_IN',
-    alternateLocale: 'en_US',
+    locale: 'en_US',
+    alternateLocale: 'hi_IN',
     url: SITE_URL,
     title: 'Ashish Shukla - Official Profile & Public Service',
     description:
@@ -90,7 +90,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const locale = 'hi' as const;
+  const locale = 'en' as const;
 
   return (
     <html
