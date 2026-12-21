@@ -9,29 +9,39 @@ import { useLanguage } from '@/lib/languageContext';
 import { photoGalleryData, videoGalleryData } from '@/data/media';
 import { homeStory, newsHead, newsItems, serviceCards, shortBio } from '@/data/story';
 import { AccentTitle, SectionHead } from './Blocks';
-import { Item, Reveal, Stagger, TiltImage } from './motion';
+import { Item, Reveal, SlideIn, Stagger, TiltImage } from './motion';
 import { ResponsiveLineSplit } from '@/components/ui/ResponsiveLineSplit';
 
 /** Text beside a tilting portrait on a warm band. */
 export function StoryFeature() {
   const { t, getHref } = useLanguage();
   return (
-    <section className="section-pad bg-[var(--paper-2)]">
+    <section className="section-pad overflow-x-clip bg-[var(--paper-2)]">
       <div className="container-site grid gap-10 lg:grid-cols-[1.02fr_.98fr] lg:items-center lg:gap-16">
         <div>
-          {t(homeStory.eyebrow).trim() && <div className="ed-eyebrow mb-3">{t(homeStory.eyebrow)}</div>}
-          <AccentTitle title={t(homeStory.title)} accent={t(homeStory.accent)} />
-          <ResponsiveLineSplit as="p" className="ed-body mt-5">
-            {t(shortBio)}
-          </ResponsiveLineSplit>
-          <Link href={getHref('/journey')} className="group mt-7 inline-flex items-center gap-3 font-bold text-[var(--navy)]">
-            {t(homeStory.link)}
-            <ArrowRight className="h-[18px] w-[18px] transition-transform group-hover:translate-x-1.5" />
-          </Link>
+          <SlideIn direction="left" duration={0.9}>
+            {t(homeStory.eyebrow).trim() && <div className="ed-eyebrow mb-3">{t(homeStory.eyebrow)}</div>}
+            <AccentTitle title={t(homeStory.title)} accent={t(homeStory.accent)} />
+          </SlideIn>
+          <SlideIn direction="left" duration={1.3}>
+            <div className="ed-body mt-5 space-y-4">
+              {t(shortBio).split(/\n\s*\n/).map((paragraph, index) => (
+                <ResponsiveLineSplit key={`${index}-${paragraph.slice(0, 12)}`} as="p">
+                  {paragraph}
+                </ResponsiveLineSplit>
+              ))}
+            </div>
+          </SlideIn>
+          <SlideIn direction="left" duration={1.45}>
+            <Link href={getHref('/journey')} className="group mt-7 inline-flex items-center gap-3 font-bold text-[var(--navy)]">
+              {t(homeStory.link)}
+              <ArrowRight className="h-[18px] w-[18px] transition-transform group-hover:translate-x-1.5" />
+            </Link>
+          </SlideIn>
         </div>
-        <Reveal delay={0.12}>
+        <SlideIn direction="right" duration={1.5}>
           <TiltImage src={homeStory.image} alt="Ashish Shukla" className="min-h-[360px] sm:min-h-[440px] lg:min-h-[520px] object-cover object-[center_20%]" />
-        </Reveal>
+        </SlideIn>
       </div>
     </section>
   );
@@ -42,12 +52,14 @@ export function ServiceCards() {
   const { t, getHref } = useLanguage();
   const s = serviceCards;
   return (
-    <section className="section-pad">
+    <section className="section-pad overflow-x-clip">
       <div className="container-site">
-        <SectionHead eyebrow={s.eyebrow} title={s.title} accent={s.accent} />
-        <Stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {s.items.map((c) => (
-            <Item key={t(c.title)}>
+        <SlideIn direction="left" duration={0.9}>
+          <SectionHead eyebrow={s.eyebrow} title={s.title} accent={s.accent} />
+        </SlideIn>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {s.items.map((c, index) => (
+            <SlideIn key={t(c.title)} direction="up" duration={0.9 + index * 0.3}>
               <Link href={getHref('/public-life')} className="ed-card group block h-full overflow-hidden">
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <Image src={c.image} alt={t(c.title)} fill sizes="(max-width:640px) 100vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
@@ -57,9 +69,9 @@ export function ServiceCards() {
                   <p className="mt-2 text-sm leading-7 text-[#5d574f]">{t(c.text)}</p>
                 </div>
               </Link>
-            </Item>
+            </SlideIn>
           ))}
-        </Stagger>
+        </div>
       </div>
     </section>
   );
@@ -75,12 +87,14 @@ export function NewsSection() {
     '/images/public-life/a1.jpg',
   ];
   return (
-    <section className="section-pad bg-[var(--paper-2)]">
+    <section className="section-pad overflow-x-clip bg-[var(--paper-2)]">
       <div className="container-site">
-        <SectionHead eyebrow={newsHead.eyebrow} title={newsHead.title} accent={newsHead.accent} />
-        <Reveal className="mt-12">
+        <SlideIn direction="left" duration={0.9}>
+          <SectionHead eyebrow={newsHead.eyebrow} title={newsHead.title} accent={newsHead.accent} />
+        </SlideIn>
+        <div className="mt-12">
           <article className="grid overflow-hidden rounded-[28px] border border-[var(--line)] bg-[#fffdf8] shadow-[var(--shadow-soft)] lg:grid-cols-[.95fr_1.05fr]">
-            <div className="relative min-h-[360px] p-3 sm:min-h-[440px] lg:min-h-[620px]">
+            <SlideIn direction="left" duration={1.2} className="relative min-h-[360px] p-3 sm:min-h-[440px] lg:min-h-[620px]">
               <div className="grid h-full min-h-[336px] grid-cols-2 grid-rows-2 gap-2 sm:min-h-[416px] lg:min-h-[596px]">
                 {newsPhotos.map((src, i) => (
                   <div key={src} className={`relative overflow-hidden rounded-[18px] ${i === 2 ? 'col-span-2' : ''}`}>
@@ -97,8 +111,8 @@ export function NewsSection() {
               <span className="absolute left-6 top-6 rounded-full bg-[var(--navy)] px-4 py-2 text-xs font-bold text-white">
                 {t(n.dateLabel)} · {t(n.place)}
               </span>
-            </div>
-            <div className="p-7 md:p-11">
+            </SlideIn>
+            <SlideIn direction="right" duration={1.4} className="p-7 md:p-11">
               <h3 className="font-editorial text-[26px] font-bold leading-tight text-[var(--navy)] md:text-[34px]">{t(n.title)}</h3>
               <p className="mt-4 leading-8 text-[#4a443d]">{t(n.text)}</p>
               <blockquote className="mt-6 border-l-4 border-[var(--saffron)] bg-[var(--paper)] p-5">
@@ -108,9 +122,9 @@ export function NewsSection() {
               <a href={n.url} target="_blank" rel="noopener noreferrer" className="pill-link mt-7">
                 {t(newsHead.readMore)} · {newsHead.source} <ArrowUpRight className="h-4 w-4" />
               </a>
-            </div>
+            </SlideIn>
           </article>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
@@ -211,15 +225,19 @@ export function VideosRow() {
   const vids = videoGalleryData.filter((v) => v.videoPath).slice(0, 4);
   if (!vids.length) return null;
   return (
-    <section className="section-pad bg-[var(--navy)]">
+    <section className="section-pad overflow-x-clip bg-[var(--navy)]">
       <div className="container-site">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHead dark title={{ en: 'Latest videos', hi: 'ताज़ा वीडियो' }} accent={{ en: 'videos', hi: 'वीडियो' }} />
-          <Link href={getHref('/media#videos')} className="pill-link">{hi ? 'सभी देखें' : 'View all'} <ArrowRight className="h-4 w-4" /></Link>
+          <SlideIn direction="left" duration={0.9}>
+            <SectionHead dark title={{ en: 'Latest videos', hi: 'ताज़ा वीडियो' }} accent={{ en: 'videos', hi: 'वीडियो' }} />
+          </SlideIn>
+          <SlideIn direction="right" duration={1.1}>
+            <Link href={getHref('/media#videos')} className="pill-link">{hi ? 'सभी देखें' : 'View all'} <ArrowRight className="h-4 w-4" /></Link>
+          </SlideIn>
         </div>
-        <Stagger className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
-          {vids.map((v) => (
-            <Item key={v.id}>
+        <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+          {vids.map((v, index) => (
+            <SlideIn key={v.id} direction="up" duration={0.9 + index * 0.25}>
               <Link href={getHref('/media#videos')} className="group relative block aspect-[9/12] overflow-hidden rounded-[22px] bg-black">
                 <video src={`${v.videoPath}#t=0.5`} preload="metadata" muted playsInline className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
@@ -228,9 +246,9 @@ export function VideosRow() {
                 </span>
                 <span className="absolute inset-x-4 bottom-4 line-clamp-2 text-sm font-semibold text-white">{t(v.title)}</span>
               </Link>
-            </Item>
+            </SlideIn>
           ))}
-        </Stagger>
+        </div>
       </div>
     </section>
   );

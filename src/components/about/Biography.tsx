@@ -6,16 +6,17 @@ import { useLanguage } from '@/lib/languageContext';
 import { biographyData } from '@/data/biography';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { SlideIn } from '@/components/story/motion';
 
 export function Biography() {
   const { t, dict } = useLanguage();
 
   return (
-    <div id="biography" className="py-16 md:py-24 space-y-16 scroll-mt-24">
+    <div id="biography" className="overflow-x-clip py-16 md:py-24 space-y-16 scroll-mt-24">
       {/* Intro & Portrait */}
       <Container size="wide">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
+          <SlideIn direction="left" duration={1.35} className="lg:col-span-5 lg:sticky lg:top-28">
             <div className="relative aspect-[4/5] rounded-3xl overflow-hidden bg-[#E8E2D8] border border-[#E8E2D8] shadow-md">
               <Image
                 src={biographyData.portraitImage}
@@ -35,9 +36,9 @@ export function Biography() {
                 </div>
               </div>
             </div>
-          </div>
+          </SlideIn>
 
-          <div className="lg:col-span-7 space-y-8">
+          <SlideIn direction="right" duration={1.15} className="lg:col-span-7 space-y-8">
             <SectionHeading
               eyebrow={t(biographyData.eyebrow)}
               title={t(biographyData.title)}
@@ -57,7 +58,7 @@ export function Biography() {
               ))}
             </div>
 
-          </div>
+          </SlideIn>
         </div>
       </Container>
     </div>

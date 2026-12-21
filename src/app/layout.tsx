@@ -1,9 +1,32 @@
 import type { Metadata } from 'next';
+import { Cormorant_Garamond, Karma, Rozha_One } from 'next/font/google';
 import './globals.css';
 import { LanguageProvider } from '@/lib/languageContext';
 import { SiteMotion } from '@/components/layout/SiteMotion';
 import { LineSplitScrollManager } from '@/components/layout/LineSplitScrollManager';
 import { OG_IMAGE, SITE_URL } from '@/lib/site';
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-cormorant',
+  display: 'swap',
+});
+
+const rozha = Rozha_One({
+  subsets: ['devanagari', 'latin'],
+  weight: '400',
+  variable: '--font-rozha',
+  display: 'swap',
+});
+
+const karma = Karma({
+  subsets: ['devanagari', 'latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-karma',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -71,7 +94,12 @@ export default function RootLayout({
   const locale = 'hi' as const;
 
   return (
-    <html lang={locale} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html
+      lang={locale}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+      className={`${cormorant.variable} ${rozha.variable} ${karma.variable}`}
+    >
       <body className="min-h-screen flex flex-col bg-[#F8F4ED] text-[#171717] antialiased selection:bg-[#F5660A] selection:text-white">
         <LanguageProvider locale={locale}>
           <SiteMotion />

@@ -3,7 +3,7 @@
 import { useLanguage } from '@/lib/languageContext';
 import { aboutPage } from '@/data/story';
 import { PageHero, SectionHead } from './Blocks';
-import { Reveal, TiltImage } from './motion';
+import { Reveal, SlideIn, TiltImage } from './motion';
 
 export function AboutPage() {
   const { t, dict } = useLanguage();
@@ -11,17 +11,17 @@ export function AboutPage() {
   return (
     <div>
       <PageHero eyebrow={aboutPage.eyebrow} title={aboutPage.title} text={aboutPage.who} image="/images/journey/ashish1.jpg" position="object-top" />
-      <section className="section-pad bg-[var(--paper-2)]">
+      <section className="section-pad overflow-x-clip bg-[var(--paper-2)]">
         <div className="container-site grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-16">
-          <Reveal>
+          <SlideIn direction="left" duration={1.35}>
             <TiltImage src="/images/hero/ashish3.png" alt={dict.brand.name} still position="object-center" className="aspect-square w-full" />
-          </Reveal>
-          <Reveal delay={0.1}>
+          </SlideIn>
+          <SlideIn direction="right" duration={1.15}>
             <SectionHead title={aboutPage.place.title} accent={{ en: 'Bhagwant Nagar', hi: 'भगवंत नगर' }} />
             <div className="ed-body mt-5 space-y-5">
               {placeParagraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
             </div>
-          </Reveal>
+          </SlideIn>
         </div>
       </section>
 
@@ -31,7 +31,7 @@ export function AboutPage() {
             {t(aboutPage.bioTitle).trim() && <div className="ed-eyebrow">{t(aboutPage.bioTitle)}</div>}
             <h2 className="ed-h2 mt-3 flex flex-wrap items-baseline gap-x-3">
               <span>{dict.brand.name}</span>
-              <span className="font-editorial text-2xl font-bold text-saffron sm:text-3xl">{t({ en: '(Rinku Shukla)', hi: '(रिंकू शुक्ला)' })}</span>
+              <span className="font-editorial text-2xl font-bold text-saffron sm:text-3xl">{t({ en: '(Rinku)', hi: '(रिंकू)' })}</span>
             </h2>
             <div className="ed-body mt-6 space-y-5 text-[clamp(18px,1.5vw,22px)]">
               {aboutPage.bio.map((p, i) => <p key={i}>{t(p)}</p>)}

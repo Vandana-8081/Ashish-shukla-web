@@ -2,7 +2,7 @@
 
 import { useLanguage } from '@/lib/languageContext';
 import { chapters, type Chapter } from '@/data/story';
-import { Reveal, TiltImage } from './motion';
+import { SlideIn, TiltImage } from './motion';
 
 /** Story chapters as alternating image / text rows. */
 export function Chapters({ items = chapters, id }: { items?: Chapter[]; id?: string }) {
@@ -13,9 +13,9 @@ export function Chapters({ items = chapters, id }: { items?: Chapter[]; id?: str
         const flip = i % 2 === 1;
         const tinted = i % 2 === 0;
         return (
-          <section key={c.id} id={c.id} className={`section-pad scroll-mt-24 ${tinted ? 'bg-[var(--paper)]' : 'bg-[var(--paper-2)]'}`}>
+          <section key={c.id} id={c.id} className={`section-pad overflow-x-clip scroll-mt-24 ${tinted ? 'bg-[var(--paper)]' : 'bg-[var(--paper-2)]'}`}>
             <div className={`container-site grid gap-10 lg:items-center lg:gap-16 ${c.image ? 'lg:grid-cols-2' : 'mx-auto max-w-[900px]'}`}>
-              <Reveal className={flip ? 'lg:order-2' : ''}>
+              <SlideIn direction={flip ? 'right' : 'left'} duration={1.1} className={flip ? 'lg:order-2' : ''}>
                 <div className="flex items-center">
                   {t(c.kicker).trim() && <span className="ed-eyebrow">{t(c.kicker)}</span>}
                 </div>
@@ -28,11 +28,11 @@ export function Chapters({ items = chapters, id }: { items?: Chapter[]; id?: str
                     {t(c.quote)}
                   </blockquote>
                 )}
-              </Reveal>
+              </SlideIn>
               {c.image && (
-                <Reveal delay={0.1} className={flip ? 'lg:order-1' : ''}>
+                <SlideIn direction={flip ? 'left' : 'right'} duration={1.45} className={flip ? 'lg:order-1' : ''}>
                   <TiltImage src={c.image} alt={t(c.title)} sizes="(max-width:1024px) 100vw, 46vw" position="object-center" className="min-h-[360px] md:min-h-[460px]" />
-                </Reveal>
+                </SlideIn>
               )}
             </div>
           </section>

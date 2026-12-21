@@ -2,10 +2,10 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { motion, useReducedMotion } from 'framer-motion';
 import { useLanguage } from '@/lib/languageContext';
 import { developmentPriorities } from '@/data/development';
 import { Container } from '@/components/ui/Container';
+import { SlideIn } from '@/components/story/motion';
 import { CheckCircle2 } from 'lucide-react';
 
 function DevelopmentPriorityImage({
@@ -41,24 +41,19 @@ function DevelopmentPriorityImage({
 
 export function DevelopmentCards() {
   const { t } = useLanguage();
-  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="py-12 md:py-20">
+    <div className="overflow-x-clip py-12 md:py-20">
       <Container size="wide">
         <div className="space-y-16">
           {developmentPriorities.map((item, index) => {
             const isReversed = index % 2 === 1;
 
             return (
-              <motion.div
+              <div
                 key={item.id}
                 id={item.slug}
                 className="bg-white rounded-3xl border border-[#E8E2D8] overflow-hidden shadow-2xs p-6 sm:p-10"
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 28 }}
-                whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.55, delay: shouldReduceMotion ? 0 : index * 0.08, ease: 'easeOut' }}
               >
                 <div
                   className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center ${
@@ -66,15 +61,23 @@ export function DevelopmentCards() {
                   }`}
                 >
                   {/* Image Column */}
-                  <div className={`lg:col-span-5 ${isReversed ? 'lg:col-start-8' : ''}`}>
+                  <SlideIn
+                    direction={isReversed ? 'right' : 'left'}
+                    duration={1.35}
+                    className={`lg:col-span-5 ${isReversed ? 'lg:col-start-8' : ''}`}
+                  >
                     <DevelopmentPriorityImage
                       src={item.image}
                       alt={t(item.title)}
                     />
-                  </div>
+                  </SlideIn>
 
                   {/* Text Column */}
-                  <div className={`lg:col-span-7 space-y-4 ${isReversed ? 'lg:col-start-1' : ''}`}>
+                  <SlideIn
+                    direction={isReversed ? 'left' : 'right'}
+                    duration={1.1}
+                    className={`lg:col-span-7 space-y-4 ${isReversed ? 'lg:col-start-1' : ''}`}
+                  >
                     <div className="inline-flex items-center text-xs font-bold tracking-[0.2em] uppercase text-[#F5660A]">
                       <span>{t(item.tag)}</span>
                     </div>
@@ -98,9 +101,9 @@ export function DevelopmentCards() {
                         </div>
                       ))}
                     </div>
-                  </div>
+                  </SlideIn>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>

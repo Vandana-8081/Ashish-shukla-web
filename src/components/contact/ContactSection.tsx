@@ -2,7 +2,6 @@
 
 import { useRef, useState, type FormEvent } from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
 import {
   ArrowDown,
   ArrowUpRight,
@@ -17,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '@/lib/languageContext';
 import { Container } from '@/components/ui/Container';
+import { SlideIn } from '@/components/story/motion';
 import { socialLinks } from '@/data/socialLinks';
 import { FacebookIcon, InstagramIcon, XIcon } from '@/components/ui/SocialIcons';
 
@@ -203,10 +203,11 @@ export function ContactSection({ as = 'h1', id, className = '' }: ContactSection
         <Container size="wide">
           <div className="grid gap-6 pt-6 sm:pt-8 lg:grid-cols-12 lg:items-end lg:gap-8">
             {/* Left Content */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            <SlideIn
+              direction="left"
+              immediate
+              duration={0.95}
+              distance={90}
               className="flex items-center py-4 sm:py-6 lg:col-span-6 lg:py-6"
             >
               <div className="max-w-[580px]">
@@ -231,13 +232,14 @@ export function ContactSection({ as = 'h1', id, className = '' }: ContactSection
                   </span>
                 </a>
               </div>
-            </motion.div>
+            </SlideIn>
 
             {/* Right Cutout Portrait */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            <SlideIn
+              direction="right"
+              immediate
+              duration={1.35}
+              distance={100}
               className="relative flex justify-center lg:col-span-6 lg:justify-end"
             >
               <div className="relative aspect-[4/3] w-full max-w-[420px] sm:max-w-[480px] lg:max-w-[520px] xl:max-w-[560px]">
@@ -250,7 +252,7 @@ export function ContactSection({ as = 'h1', id, className = '' }: ContactSection
                   className="object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,0.45)]"
                 />
               </div>
-            </motion.div>
+            </SlideIn>
           </div>
         </Container>
 
@@ -264,17 +266,15 @@ export function ContactSection({ as = 'h1', id, className = '' }: ContactSection
       {/* =====================================================================
           2. MAIN SECTION (#contact-main) - Warm Cream Background with 2 Columns
       ====================================================================== */}
-      <section id="contact-main" className="bg-[#F8F4ED] py-14 md:py-18 lg:py-24">
+      <section id="contact-main" className="overflow-x-clip bg-[#F8F4ED] py-14 md:py-18 lg:py-24">
         <Container size="wide">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
             {/* -------------------------------------------------------------
                 LEFT COLUMN - Direct & Official Contact Sticky Sidebar
             -------------------------------------------------------------- */}
-            <motion.div
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            <SlideIn
+              direction="left"
+              duration={1.0}
               className="lg:col-span-4 lg:sticky lg:top-[120px]"
             >
               <h2 className="font-editorial text-[clamp(32px,3.8vw,48px)] font-bold leading-[1.04] tracking-[-0.035em] text-[#151210]">
@@ -341,16 +341,14 @@ export function ContactSection({ as = 'h1', id, className = '' }: ContactSection
                 </div>
               </div>
 
-            </motion.div>
+            </SlideIn>
 
             {/* -------------------------------------------------------------
                 RIGHT COLUMN - Form Card Container
             -------------------------------------------------------------- */}
-            <motion.div
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            <SlideIn
+              direction="right"
+              duration={1.3}
               className="lg:col-span-8"
             >
               <div className="relative overflow-hidden rounded-[28px] border border-black/[0.08] bg-white p-5 shadow-[0_24px_70px_rgba(15,28,40,0.06)] sm:p-7 md:p-9 lg:p-10">
@@ -597,7 +595,7 @@ export function ContactSection({ as = 'h1', id, className = '' }: ContactSection
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-[linear-gradient(90deg,#F5660A_0_33%,transparent_33%_66%,#138808_66%)]"
                 />
               </div>
-            </motion.div>
+            </SlideIn>
           </div>
         </Container>
       </section>

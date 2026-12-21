@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLanguage } from '@/lib/languageContext';
+import { SlideIn } from '@/components/story/motion';
 import { Play, ArrowDown } from 'lucide-react';
 
 export function MediaHero() {
@@ -67,7 +68,7 @@ export function MediaHero() {
         {/* Main Content Grid: Text + Editorial Asymmetric Collage */}
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10 items-center">
           {/* Left Column: Heading, Line, Subtitle, Navigation Buttons */}
-          <div className="lg:col-span-5 flex flex-col items-start">
+          <SlideIn direction="left" immediate duration={1.0} className="lg:col-span-5 flex flex-col items-start">
             {/* Main Editorial Heading */}
             <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-[#16191b] leading-[1.12]">
               {labels.heading}
@@ -104,10 +105,10 @@ export function MediaHero() {
                 <Play className="size-3.5 fill-current" />
               </a>
             </div>
-          </div>
+          </SlideIn>
 
           {/* Right Column: Premium Asymmetric Photo & Video Collage */}
-          <div className="lg:col-span-7">
+          <SlideIn direction="right" immediate duration={1.4} className="lg:col-span-7">
             {/* Desktop & Mobile Responsive Asymmetric Collage */}
             <div className="relative mx-auto w-full max-w-xl lg:max-w-none pt-4 pb-6 sm:py-8">
               {/* Decorative background glow for collage */}
@@ -178,7 +179,7 @@ export function MediaHero() {
                 </span>
               </a>
             </div>
-          </div>
+          </SlideIn>
         </div>
       </div>
 

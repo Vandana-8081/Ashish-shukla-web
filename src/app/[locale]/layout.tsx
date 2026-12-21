@@ -6,7 +6,6 @@ import { LanguageProvider } from '@/lib/languageContext';
 import { LocaleDocumentLanguage } from '@/components/layout/LocaleDocumentLanguage';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
-import { FloatingSocial } from '@/components/layout/FloatingSocial';
 import { LineSplitScrollManager } from '@/components/layout/LineSplitScrollManager';
 import { ScrollProgress } from '@/components/story/motion';
 import { getDictionary } from '@/data/translations';
@@ -177,7 +176,6 @@ export default async function LocaleLayout({
         {children}
       </main>
       <Footer />
-      <FloatingSocial />
     </LanguageProvider>
   );
 }

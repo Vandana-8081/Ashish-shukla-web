@@ -39,8 +39,8 @@ export const marqueeText: LocalizedString = {
 };
 
 export const shortBio: LocalizedString = {
-  en: 'Ashish Shukla’s journey reflects hard work, experience, and a sense of responsibility toward society. As Chairman of Bhagwantnagar Nagar Panchayat, his purpose is to understand residents’ expectations, prioritize local issues, and keep working toward better basic amenities and development in the area.',
-  hi: 'आशीष शुक्ला की यात्रा परिश्रम, अनुभव और समाज के प्रति जिम्मेदारी की भावना को दर्शाती है। नगर पंचायत भगवंतनगर के अध्यक्ष के रूप में उनका उद्देश्य नागरिकों की अपेक्षाओं को समझना, स्थानीय समस्याओं को प्राथमिकता देना और क्षेत्र में बेहतर बुनियादी सुविधाओं एवं विकास के लिए निरंतर प्रयास करना है।',
+  en: 'Ashish Shukla ‘Rinku’ is associated with the Bharatiya Janata Party and serves actively in the 166-Bhagwantnagar Assembly region and as Chairman of Bhagwantnagar Nagar Panchayat through public service and grassroots engagement. Maintaining continuous dialogue with residents, he has remained dedicated to civic responsibilities and public welfare.\n\nThrough regular Jan Sunwai and Janta Darbar, helping eligible families access housing and pension schemes, encouraging youth through local sports programmes, and addressing essential civic needs such as roads, sanitation, and drinking water, he works to reach every section of society.',
+  hi: 'आशीष शुक्ला ‘रिंकू’ भारतीय जनता पार्टी से जुड़े हुए हैं और 166-भगवंतनगर क्षेत्र तथा नगर पंचायत भगवंतनगर के अध्यक्ष के रूप में जनसेवा एवं सामाजिक गतिविधियों के माध्यम से सक्रिय भूमिका निभा रहे हैं। क्षेत्र के नागरिकों से निरंतर संवाद स्थापित करते हुए उन्होंने सामाजिक दायित्वों और जनकल्याण से जुड़े अनेक कार्यों में सहभागिता की है।\n\nनियमित जनसुनवाई व जनता दरबार, जरूरतमंद परिवारों को आवास व पेंशन जैसी योजनाओं में सहयोग, खेल प्रतियोगिताओं से युवाओं के प्रोत्साहन तथा सड़क, स्वच्छता और पेयजल जैसी बुनियादी सुविधाओं के माध्यम से समाज के विभिन्न वर्गों तक पहुँच बनाने का प्रयास किया गया है।',
 };
 
 export interface Chapter {
@@ -253,10 +253,10 @@ export const closing = {
 /** About page */
 export const aboutPage = {
   eyebrow: { en: '', hi: '' },
-  title: { en: 'From Struggle to Service', hi: 'संघर्ष से सेवा तक का सफर' },
+  title: { en: 'Rooted in Bhagwantnagar, Committed to Public Service', hi: 'भगवंतनगर की माटी से जुड़ाव, जनसेवा का संकल्प' },
   who: {
-    en: 'Ashish Shukla is a public representative and entrepreneur associated with Bhagwantnagar in Unnao district, Uttar Pradesh. His life reflects hard work, experience and a constant drive to move forward. Learning from the challenges of his early years, he made those experiences the foundation for his progress.',
-    hi: 'आशीष शुक्ला उत्तर प्रदेश के उन्नाव जिले के भगवंतनगर से जुड़े जनप्रतिनिधि और उद्यमी हैं। उनका जीवन परिश्रम, अनुभव और निरंतर आगे बढ़ने की सोच को दर्शाता है। शुरुआती जीवन की चुनौतियों से सीख लेते हुए उन्होंने अपने अनुभवों को आगे बढ़ने का आधार बनाया।',
+    en: 'Ashish Shukla “Rinku” is Chairman of Bhagwantnagar Nagar Panchayat in Unnao district, Uttar Pradesh, and a dedicated Bharatiya Janata Party leader. Grounded in the soil of Bhagwantnagar and shaped by life experience, his public work centres on simple accessibility, direct dialogue with residents, and steady local development.',
+    hi: 'आशीष शुक्ला “रिंकू” उत्तर प्रदेश के उन्नाव जनपद की नगर पंचायत भगवंतनगर के अध्यक्ष एवं भारतीय जनता पार्टी के निष्ठावान जनप्रतिनिधि हैं। भगवंतनगर की माटी से गहरा जुड़ाव और जनसामान्य के बीच सहज उपलब्धता उनकी पहचान है। उनका सार्वजनिक जीवन आत्मीय संवाद, जनसमस्याओं के संवेदनशील समाधान और क्षेत्र के निरंतर विकास को समर्पित है।',
   },
   blocks: [
     {
@@ -265,7 +265,7 @@ export const aboutPage = {
       title: { en: 'Humble beginnings', hi: 'साधारण शुरुआत, बड़े सपने' },
       text: {
         en: 'Hard work, self-confidence, and the determination to move forward gave Ashish Shukla’s life a new direction. His early experiences helped him understand people’s expectations and inspired him to keep working toward a better future.',
-        hi: 'मेहनत, आत्मविश्वास और आगे बढ़ने की सोच ने अशिष शुक्ला के जीवन को नई दिशा दी। शुरुआती अनुभवों ने उन्हें लोगों की अपेक्षाओं को समझने और बेहतर भविष्य के लिए निरंतर प्रयास करने की प्रेरणा दी।',
+        hi: 'मेहनत, आत्मविश्वास और आगे बढ़ने की सोच ने आशीष शुक्ला के जीवन को नई दिशा दी। शुरुआती अनुभवों ने उन्हें लोगों की अपेक्षाओं को समझने और बेहतर भविष्य के लिए निरंतर प्रयास करने की प्रेरणा दी।',
       },
     },
     {
@@ -297,25 +297,25 @@ export const aboutPage = {
     },
   ],
   place: {
-    title: { en: 'His connection with Bhagwant Nagar', hi: 'भगवंत नगर से उनका जुड़ाव' },
+    title: { en: 'Rooted in Bhagwant Nagar', hi: 'भगवंत नगर से आत्मीय जुड़ाव' },
     text: {
-      en: 'Some places are simply where people live; others become part of their lives and stay with them wherever they go. For Ashish Shukla, Bhagwant Nagar is such a place. His childhood memories are rooted here, his family values helped shape his character, and the struggles of his early life taught him the importance of hard work, patience, and responsibility.\n\nAs he moved forward and explored new possibilities, he learned from many different experiences. Over time, he became increasingly aware that personal success is truly meaningful when it also benefits one’s community and birthplace. For him, Bhagwant Nagar is more than a place: it is an emotional bond with his identity, his people, and his roots.',
-      hi: 'कुछ जगहें ऐसी होती हैं जहाँ लोग केवल रहते हैं, और कुछ ऐसी होती हैं जो जीवन का हिस्सा बनकर हमेशा उनके साथ चलती हैं। भगवंत नगर आशीष शुक्ला के लिए ऐसी ही जगह है—जहाँ उनके बचपन की यादें जुड़ी हैं, परिवार के संस्कारों ने उनके व्यक्तित्व को आकार दिया और जीवन के शुरुआती संघर्षों ने उन्हें मेहनत, धैर्य और जिम्मेदारी का महत्व सिखाया।\n\nजीवन में आगे बढ़ने और अपने लिए नई संभावनाएँ तलाशने के दौरान उन्होंने अलग-अलग अनुभवों से बहुत कुछ सीखा। लेकिन समय के साथ यह एहसास और गहरा होता गया कि व्यक्तिगत सफलता का वास्तविक अर्थ तभी पूरा होता है, जब उसका लाभ अपने समाज और अपनी जन्मभूमि तक भी पहुँचे। उनके लिए भगवंत नगर केवल एक स्थान नहीं, बल्कि अपनी पहचान, अपने लोगों और अपनी जड़ों से जुड़ा एक भावनात्मक रिश्ता है।',
+      en: 'For Ashish Shukla “Rinku,” Bhagwantnagar is not merely a constituency — it is home, identity, and responsibility. Growing up amidst local traditions, studying in the region, and staying connected to families across villages and wards shaped his understanding of everyday aspirations and challenges.\n\nEven as work and enterprise took him to Kanpur and Lucknow, his bond with Bhagwantnagar never weakened. Returning to serve his own community through public life reflects a clear conviction: progress carries true value only when it reaches the people and place that shaped who you are.',
+      hi: 'आशीष शुक्ला “रिंकू” के लिए भगवंत नगर केवल एक क्षेत्र नहीं, बल्कि उनका परिवार, उनकी पहचान और उनका दायित्व है। यहीं के संस्कारों में पले-बढ़े और स्थानीय जनजीवन के बीच रहते हुए उन्होंने हर वर्ग की आवश्यकताओं और अपेक्षाओं को करीब से समझा है।\n\nकार्यों और व्यवसाय के सिलसिले में कानपुर व लखनऊ से जुड़े रहने के बावजूद भगवंत नगर से उनका लगाव हमेशा बना रहा। जनसेवा के माध्यम से अपने क्षेत्र के लोगों के बीच रहकर कार्य करने का उनका संकल्प इसी विश्वास पर आधारित है कि वास्तविक सार्थकता तभी है, जब आपकी मेहनत से अपने समाज और जन्मभूमि के जीवन में सकारात्मक बदलाव आए।',
     },
   },
   bioTitle: { en: '', hi: '' },
   bio: [
     {
-      en: 'Ashish Shukla is the chairman of Bhagwantnagar Nagar Panchayat in Unnao district, Uttar Pradesh. As an elected representative associated with the Bharatiya Janata Party, his public life focuses on engaging with local residents, understanding public concerns, and carrying out responsibilities related to the area’s development.',
-      hi: 'आशीष शुक्ला उत्तर प्रदेश के उन्नाव जनपद की नगर पंचायत भगवंतनगर के अध्यक्ष हैं। भारतीय जनता पार्टी से जुड़े जनप्रतिनिधि के रूप में उनका सार्वजनिक जीवन स्थानीय नागरिकों से संवाद, जनसमस्याओं को समझने और क्षेत्र के विकास से जुड़ी जिम्मेदारियों पर केंद्रित है।',
+      en: 'Elected Chairman of Bhagwantnagar Nagar Panchayat in Unnao district, Uttar Pradesh as a Bharatiya Janata Party candidate in 2023, Ashish Shukla “Rinku” approaches public office as a direct commitment to citizens rather than a formal title.',
+      hi: 'वर्ष 2023 में भारतीय जनता पार्टी के प्रत्याशी के रूप में उन्नाव जनपद की नगर पंचायत भगवंतनगर के अध्यक्ष निर्वाचित हुए आशीष शुक्ला “रिंकू” जन-पद को केवल औपचारिक दायित्व नहीं, बल्कि प्रत्येक नागरिक के प्रति सीधी जवाबदेही मानते हैं।',
     },
     {
-      en: 'He believes a public representative’s role extends beyond administrative duties: listening to citizens, understanding their needs, and working toward solutions to their problems are equally important.',
-      hi: 'उनका मानना है कि जनप्रतिनिधि की भूमिका केवल प्रशासनिक जिम्मेदारियों तक सीमित नहीं होती, बल्कि नागरिकों की बात सुनना, उनकी जरूरतों को समझना और समस्याओं के समाधान की दिशा में प्रयास करना भी उतना ही महत्वपूर्ण है।',
+      en: 'Through regular Jan Sunwai, field visits, and open accessibility, his emphasis stays on listening patiently to families, resolving day-to-day grievances on priority, and ensuring welfare schemes reach every eligible household without delay.',
+      hi: 'नियमित जनसुनवाई, क्षेत्रीय भ्रमण और सरल उपलब्धता के माध्यम से उनका प्रमुख ध्यान प्रत्येक परिवार की बात सुनने, दैनिक जनसमस्याओं का त्वरित समाधान कराने और सरकारी जनकल्याणकारी योजनाओं का लाभ पात्र लोगों तक पहुँचाने पर रहता है।',
     },
     {
-      en: 'Better roads, sanitation, drainage, electricity, and basic civic amenities are key local development priorities in Bhagwantnagar. A responsible approach to these priorities and ongoing dialogue with residents are important parts of his public role.',
-      hi: 'भगवंतनगर में बेहतर सड़कें, स्वच्छता, जल निकासी, बिजली और बुनियादी नागरिक सुविधाएँ स्थानीय विकास के महत्वपूर्ण विषय हैं। इन प्राथमिकताओं के प्रति जिम्मेदार दृष्टिकोण और जनता से निरंतर संवाद उनकी सार्वजनिक भूमिका का अहम हिस्सा है।',
+      en: 'Strengthening roads and connectivity, cleanliness, drainage, street lighting, drinking water, and community spaces remains central to his vision for a cleaner, better-connected, and more responsive Bhagwantnagar.',
+      hi: 'बेहतर सड़कें एवं संपर्क मार्ग, स्वच्छता, सुचारु जल निकासी, स्ट्रीट लाइट, शुद्ध पेयजल और सामुदायिक सुविधाओं को सुदृढ़ करना एक स्वच्छ, सशक्त और विकसित भगवंतनगर के उनके संकल्प का मुख्य आधार है।',
     },
   ] as LocalizedString[],
   // disclaimer: {
@@ -364,8 +364,8 @@ export const journeyPage = {
 
 export const homeStory = {
   eyebrow: { en: '', hi: '' },
-  title: { en: 'From hard work to recognition — one journey, many experiences', hi: 'मेहनत से पहचान तक — एक सफर, अनेक अनुभव' },
-  accent: { en: 'one journey, many experiences', hi: 'एक सफर, अनेक अनुभव' },
+  title: { en: 'Public service, organisation and outreach', hi: 'जनसेवा, संगठन और जनसंवाद' },
+  accent: { en: 'organisation and outreach', hi: 'संगठन और जनसंवाद' },
   link: { en: 'Read the life journey', hi: 'जीवन यात्रा पढ़ें' },
   image: '/images/hero/about.png',
 };

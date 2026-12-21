@@ -113,7 +113,7 @@ export function PageHero({
 export function Timeline({ showHead = true }: { showHead?: boolean }) {
   const { t } = useLanguage();
   return (
-    <section className="section-pad">
+    <section className="section-pad overflow-x-clip">
       <div className="container-site">
         {showHead && <SectionHead eyebrow={timelineHead.eyebrow} title={timelineHead.title} text={timelineHead.text} center />}
         <div className="journey-line relative mx-auto mt-14 max-w-[1050px]">
@@ -122,10 +122,10 @@ export function Timeline({ showHead = true }: { showHead?: boolean }) {
             return (
               <motion.div
                 key={i}
-                initial={{ opacity: 0.15, y: 34 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
+                initial={{ opacity: 0, x: left ? -90 : 90 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
+                transition={{ duration: 1.05, ease: [0.25, 0.1, 0.25, 1] }}
                 className="relative pb-10 pl-14 md:grid md:grid-cols-2 md:gap-16 md:pl-0"
               >
                 <span className="ed-pulse absolute left-[18px] top-6 z-10 h-3 w-3 -translate-x-1/2 rounded-full bg-[var(--saffron)] md:left-1/2">

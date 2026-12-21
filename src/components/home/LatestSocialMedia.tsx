@@ -6,6 +6,7 @@ import { socialLinks } from '@/data/socialLinks';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { FacebookIcon } from '@/components/ui/SocialIcons';
+import { SlideIn } from '@/components/story/motion';
 import { ArrowUpRight } from 'lucide-react';
 
 export function LatestSocialMedia({ instagramCard }: { instagramCard: ReactNode }) {
@@ -81,17 +82,23 @@ export function LatestSocialMedia({ instagramCard }: { instagramCard: ReactNode 
   );
 
   return (
-    <section className="bg-[var(--paper)] py-14 sm:py-20 md:py-28">
+    <section className="overflow-x-clip bg-[var(--paper)] py-14 sm:py-20 md:py-28">
       <Container size="wide" className="px-2 sm:px-4 lg:px-6">
-        <SectionHeading
-          eyebrow={content.eyebrow}
-          title={content.heading}
-          description={content.description}
-          className="max-sm:[&>p]:text-justify"
-        />
+        <SlideIn direction="left" duration={0.9}>
+          <SectionHeading
+            eyebrow={content.eyebrow}
+            title={content.heading}
+            description={content.description}
+            className="max-sm:[&>p]:text-justify"
+          />
+        </SlideIn>
         <div className="mx-auto grid max-w-[1120px] grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
-          {facebookCard}
-          {instagramCard}
+          <SlideIn direction="left" duration={1.15}>
+            {facebookCard}
+          </SlideIn>
+          <SlideIn direction="right" duration={1.35}>
+            {instagramCard}
+          </SlideIn>
         </div>
       </Container>
     </section>

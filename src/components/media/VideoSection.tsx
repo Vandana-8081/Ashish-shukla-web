@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { useLanguage } from '@/lib/languageContext';
 import { videoGalleryData } from '@/data/media';
+import { SlideIn } from '@/components/story/motion';
 import { X, Play, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export function VideoSection() {
@@ -144,10 +145,10 @@ export function VideoSection() {
 
         {/* Featured Video Block: "From the field" */}
         {featuredVideo && (
-          <div className="mt-12">
+          <div className="mt-12 overflow-x-clip">
             <div className="grid items-center gap-8 md:grid-cols-12 md:gap-12">
               {/* Left Column: Responsive Video Card with Pulsating Play Button */}
-              <div className="md:col-span-6 lg:col-span-5">
+              <SlideIn direction="left" duration={1.25} className="md:col-span-6 lg:col-span-5">
                 <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-2xl sm:rounded-3xl bg-[#ddd5c8] shadow-[0_30px_70px_-20px_rgba(22,24,28,0.45)] ring-1 ring-black/10 aspect-[16/10] sm:aspect-[4/3] md:aspect-[16/10]">
                   <button
                     type="button"
@@ -195,10 +196,10 @@ export function VideoSection() {
                     </span>
                   </button>
                 </div>
-              </div>
+              </SlideIn>
 
               {/* Right Column: Video Details & Metadata */}
-              <div className="md:col-span-6 lg:col-span-7">
+              <SlideIn direction="right" duration={1.15} className="md:col-span-6 lg:col-span-7">
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium">
                   <time className="font-semibold text-[#F5660A]">
                     {t(featuredVideo.date)}
@@ -225,7 +226,7 @@ export function VideoSection() {
                     <Play className="size-4 fill-white text-white ml-0.5" />
                   </button>
                 </div>
-              </div>
+              </SlideIn>
             </div>
           </div>
         )}

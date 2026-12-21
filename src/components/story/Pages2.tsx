@@ -7,7 +7,7 @@ import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/lib/languageContext';
 import { StoryIcon } from './StoryIcon';
 import { Banner, Chips, PageHero, SectionHead } from './Blocks';
-import { Item, ParallaxBg, Reveal, Stagger, TiltImage } from './motion';
+import { Item, ParallaxBg, Reveal, SlideIn, Stagger, TiltImage } from './motion';
 import { mediaIntro, placePage, politicalPage, servicePage } from '@/data/story2';
 
 const responsibilityImages = [
@@ -175,15 +175,15 @@ function PlaceSections() {
   const p = placePage;
   return (
     <>
-      <section id="vision" className="section-pad scroll-mt-24 bg-[var(--paper-2)]">
+      <section id="vision" className="section-pad overflow-x-clip scroll-mt-24 bg-[var(--paper-2)]">
         <div className="container-site grid gap-10 lg:grid-cols-[1.02fr_.98fr] lg:items-center lg:gap-16">
-          <Reveal>
+          <SlideIn direction="left" duration={1.1}>
             <div>
               <SectionHead eyebrow={p.eyebrow} title={p.title} text={p.intro} />
               <p className="mt-8 font-editorial text-2xl font-bold leading-snug text-[var(--navy)] md:text-[34px]">{t(p.wide)}</p>
             </div>
-          </Reveal>
-          <Reveal delay={0.1}>
+          </SlideIn>
+          <SlideIn direction="right" duration={1.45}>
             <div className="relative grid h-[440px] grid-cols-2 gap-4 overflow-hidden rounded-[28px] sm:h-[520px]" aria-label={t(p.title)}>
               {placeGalleryColumns.map((photos, columnIndex) => {
                 return (
@@ -197,7 +197,7 @@ function PlaceSections() {
               <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[var(--paper-2)] to-transparent" />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[var(--paper-2)] to-transparent" />
             </div>
-          </Reveal>
+          </SlideIn>
         </div>
       </section>
       <Banner image="/images/public-life/a3.jpg" position="object-[center_30%]" title={p.banner} />

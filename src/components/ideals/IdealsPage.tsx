@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/lib/languageContext';
 import { idealsCategories } from '@/data/ideals';
 import type { IdealPerson } from '@/data/ideals';
+import { SlideIn } from '@/components/story/motion';
 
 export function IdealsPage() {
   const { locale } = useLanguage();
@@ -53,30 +54,32 @@ export function IdealsPage() {
       };
 
   return (
-    <main className="min-h-screen bg-[#F7F4EF] pb-14">
+    <main className="min-h-screen overflow-x-clip bg-[#F7F4EF] pb-14">
       <header className="bg-[#F1EBE1] px-4 py-10 sm:px-6 sm:py-14 lg:py-16">
         <div className="mx-auto grid max-w-[1240px] items-center gap-8 lg:grid-cols-[1.2fr_.8fr] lg:gap-12">
-          <div>
+          <SlideIn direction="left" immediate duration={0.95}>
             <h1 className="mt-2 font-editorial text-4xl font-bold leading-tight text-[#172943] sm:text-4xl lg:text-5xl">
               {copy.heading}
             </h1>
             <p className="mt-5 max-w-3xl text-base leading-8 text-[#554E46] sm:text-lg">{copy.tagline}</p>
-          </div>
+          </SlideIn>
           {selectedCategory.people[0] && (
-            <aside className="rounded-md border-t-4 border-[#F5660A] bg-[#102945] p-6 text-white shadow-lg sm:p-8">
-              <p className="text-sm font-semibold text-[#FFB27A]">{copy.thought}</p>
-              <blockquote className="mt-3 font-editorial text-xl leading-relaxed sm:text-2xl">
-                “{isHindi ? selectedCategory.people[0].quotation?.hi : selectedCategory.people[0].quotation?.en || selectedCategory.people[0].quotation?.hi}”
-              </blockquote>
-              <div className="mt-5 flex items-center gap-3 border-t border-white/15 pt-4">
-                <div className="relative h-14 w-12 shrink-0 overflow-hidden rounded border-2 border-[#F5660A] bg-white/10">
-                  <Image src={selectedCategory.people[0].portrait ?? '/images/ideals/portrait-placeholder.svg'} alt="" fill sizes="48px" className="object-cover object-top" />
+            <SlideIn direction="right" immediate duration={1.35}>
+              <aside className="rounded-md border-t-4 border-[#F5660A] bg-[#102945] p-6 text-white shadow-lg sm:p-8">
+                <p className="text-sm font-semibold text-[#FFB27A]">{copy.thought}</p>
+                <blockquote className="mt-3 font-editorial text-xl leading-relaxed sm:text-2xl">
+                  “{isHindi ? selectedCategory.people[0].quotation?.hi : selectedCategory.people[0].quotation?.en || selectedCategory.people[0].quotation?.hi}”
+                </blockquote>
+                <div className="mt-5 flex items-center gap-3 border-t border-white/15 pt-4">
+                  <div className="relative h-14 w-12 shrink-0 overflow-hidden rounded border-2 border-[#F5660A] bg-white/10">
+                    <Image src={selectedCategory.people[0].portrait ?? '/images/ideals/portrait-placeholder.svg'} alt="" fill sizes="48px" className="object-cover object-top" />
+                  </div>
+                  <p className="font-semibold text-white">
+                    {isHindi ? selectedCategory.people[0].name.hi : selectedCategory.people[0].name.en}
+                  </p>
                 </div>
-                <p className="font-semibold text-white">
-                  {isHindi ? selectedCategory.people[0].name.hi : selectedCategory.people[0].name.en}
-                </p>
-              </div>
-            </aside>
+              </aside>
+            </SlideIn>
           )}
         </div>
       </header>

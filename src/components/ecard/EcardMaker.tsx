@@ -7,6 +7,7 @@ import { anniversaries, ecardOccasions, ecardStrings as s, tributePalettes } fro
 import { allPeople } from '@/data/ideals';
 import { SITE_URL } from '@/lib/site';
 import { CARD_H, CARD_W, drawCard, type CardSpec } from '@/components/ecard/drawCard';
+import { SlideIn } from '@/components/story/motion';
 
 const LEADER_PHOTO = '/images/hero/hero7.png';
 const ANNIVERSARY_PREFIX = 'a:';
@@ -184,6 +185,7 @@ export function EcardMaker() {
 
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-12">
+      <SlideIn direction="left" duration={1.1}>
       <form className="space-y-7 rounded-2xl border border-[#E8E2D8] bg-white p-5 sm:p-7" onSubmit={(event) => event.preventDefault()} noValidate>
         <fieldset>
           <legend className="text-base font-bold text-[#151210]">{s.occasionHeading[lang]}</legend>
@@ -264,13 +266,14 @@ export function EcardMaker() {
         </div>
         <p role="status" aria-live="polite" className="min-h-5 text-sm font-medium text-[#C94E00]">{message}</p>
       </form>
+      </SlideIn>
 
-      <div className="mx-auto w-full max-w-[460px] lg:sticky lg:top-28">
+      <SlideIn direction="right" duration={1.35} className="mx-auto w-full max-w-[460px] lg:sticky lg:top-28">
         {s.preview[lang].trim() && <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#C94E00]">{s.preview[lang]}</p>}
         <div className="overflow-hidden rounded-2xl border border-[#E8E2D8] bg-white shadow-lg" style={{ aspectRatio: `${CARD_W} / ${CARD_H}` }}>
           <canvas ref={canvasRef} width={CARD_W} height={CARD_H} role="img" aria-label={s.preview[lang] ? `${s.preview[lang]}: ${spec.title}` : spec.title} className="block h-full w-full" />
         </div>
-      </div>
+      </SlideIn>
     </div>
   );
 }

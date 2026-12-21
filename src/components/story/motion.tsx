@@ -5,6 +5,7 @@ import Image from 'next/image';
 import {
   motion,
   useMotionValue,
+  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -12,6 +13,76 @@ import {
 } from 'framer-motion';
 
 const ease = [0.2, 0.8, 0.2, 1] as const;
+const aosEase = [0.25, 0.1, 0.25, 1] as const;
+
+export type SlideDirection = 'left' | 'right' | 'up';
+
+/**
+ * Directional scroll reveal modeled on AOS fade-right / fade-left / fade-up:
+ * - left: enters from -100px left (content)
+ * - right: enters from +100px right (images)
+ * - up: enters from +90px bottom (cards)
+ */
+export function SlideIn({
+  children,
+  direction = 'left',
+  duration,
+  delay = 0,
+  distance = 100,
+  immediate = false,
+  once = false,
+  className,
+}: {
+  children: ReactNode;
+  direction?: SlideDirection;
+  duration?: number;
+  delay?: number;
+  distance?: number;
+  immediate?: boolean;
+  once?: boolean;
+  className?: string;
+}) {
+  const reduceMotion = useReducedMotion();
+  const resolvedDuration = duration ?? (direction === 'right' ? 1.5 : 0.9);
+
+  if (reduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
+  const initialOffset =
+    direction === 'left'
+      ? { opacity: 0, x: -distance, y: 0 }
+      : direction === 'right'
+        ? { opacity: 0, x: distance, y: 0 }
+        : { opacity: 0, x: 0, y: distance };
+
+  const visibleState = { opacity: 1, x: 0, y: 0 };
+
+  if (immediate) {
+    return (
+      <motion.div
+        initial={initialOffset}
+        animate={visibleState}
+        transition={{ duration: resolvedDuration, delay, ease: aosEase }}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    );
+  }
+
+  return (
+    <motion.div
+      initial={initialOffset}
+      whileInView={visibleState}
+      viewport={{ once, amount: 'some', margin: '0px 0px -80px 0px' }}
+      transition={{ duration: resolvedDuration, delay, ease: aosEase }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 /** Fade + rise on scroll. */
 export function Reveal({

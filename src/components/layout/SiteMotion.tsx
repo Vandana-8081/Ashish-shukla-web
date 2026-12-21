@@ -54,6 +54,7 @@ export function SiteMotion() {
         // Blog pages stream from searchParams. Mutating their server-rendered
         // nodes before the segment hydrates causes a React hydration mismatch.
         if (element.closest('[data-site-motion-ignore]')) return;
+        if (element.classList.contains('hero-section') || element.closest('.hero-section')) return;
         if (element.hasAttribute('data-site-motion')) return;
 
         element.setAttribute('data-site-motion', '');

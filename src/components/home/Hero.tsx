@@ -6,15 +6,11 @@ import { useLanguage } from '@/lib/languageContext';
 import { heroSlides } from '@/data/heroSlides';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
-import { HeroPoster } from '@/components/home/HeroPoster';
-import { Autoplay, Keyboard } from 'swiper/modules';
+import { HeroHeadingText, HeroPoster } from '@/components/home/HeroPoster';
+import { Autoplay, Keyboard, Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import type { Swiper as SwiperInstance } from 'swiper';
 import 'swiper/css';
-import {
-  ChevronLeft,
-  ChevronRight,
-} from 'lucide-react';
+import 'swiper/css/navigation';
 
 // Feather the photo's edges into the section background so it never reads as a card.
 const mobilePhotoMask = {
@@ -31,7 +27,6 @@ export function Hero() {
   const { t, dict, getHref } = useLanguage();
 
   const [currentSlide, setCurrentSlide] = useState(0);
-  const swiperRef = useRef<SwiperInstance | null>(null);
   // Mobile photo box follows each slide's own proportions: full width, never cropped.
   const [mobilePhotoRatio, setMobilePhotoRatio] = useState(4 / 5);
   const mobileImageRef = useRef<HTMLImageElement>(null);
@@ -56,136 +51,13 @@ export function Hero() {
     }
   }, [currentSlide]);
 
-  const goToPrevious = () => {
-    if (swiperRef.current && !swiperRef.current.destroyed) {
-      swiperRef.current.slidePrev();
-      return;
-    }
-    setCurrentSlide((prev) =>
-      prev === 0 ? heroSlides.length - 1 : prev - 1
-    );
-  };
-
-  const goToNext = () => {
-    if (swiperRef.current && !swiperRef.current.destroyed) {
-      swiperRef.current.slideNext();
-      return;
-    }
-    setCurrentSlide((prev) =>
-      (prev + 1) % heroSlides.length
-    );
-  };
-
-  const controls = heroSlides.length > 1 ? (
-          <div
-            className="
-              pointer-events-auto
-              absolute
-              z-30
-              bottom-3
-              sm:bottom-4
-              lg:bottom-5
-              left-1/2
-              -translate-x-1/2
-              flex
-              items-center
-              gap-3
-              bg-[#151210]/10
-              backdrop-blur-md
-              border
-              border-white/40
-              rounded-full
-              px-3
-              py-1.5
-              shadow-sm
-            "
-          >
-            {/* Previous */}
-            <button
-              type="button"
-              onClick={goToPrevious}
-              aria-label="Previous slide"
-              className="
-                w-10
-                h-10
-                rounded-full
-                flex
-                items-center
-                justify-center
-                text-[#151210]
-                hover:bg-white/70
-                transition-colors
-              "
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-
-            {/* Dots */}
-            <div
-              className="flex items-center gap-1.5"
-              role="tablist"
-              aria-label="Hero slides. Use the left and right arrow keys to change slides."
-            >
-              {heroSlides.map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  role="tab"
-                  onClick={() => {
-                    if (swiperRef.current && !swiperRef.current.destroyed) swiperRef.current.slideToLoop(idx);
-                    else setCurrentSlide(idx);
-                  }}
-                  aria-label={`Go to slide ${idx + 1}`}
-                  aria-selected={currentSlide === idx}
-                  className={`
-                    relative
-                    h-2
-                    rounded-full
-                    after:absolute
-                    after:-inset-2
-                    after:content-['']
-                    transition-[width,background-color]
-                    duration-300
-                    ${
-                      currentSlide === idx
-                        ? 'w-8 bg-white'
-                        : 'w-2 bg-white/50 hover:bg-white/80'
-                    }
-                  `}
-                />
-              ))}
-            </div>
-
-            {/* Next */}
-            <button
-              type="button"
-              onClick={goToNext}
-              aria-label="Next slide"
-              className="
-                w-10
-                h-10
-                rounded-full
-                flex
-                items-center
-                justify-center
-                text-[#151210]
-                hover:bg-white/70
-                transition-colors
-              "
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-  ) : null;
-
   return (
     <section
       data-no-split="true"
       className="
         hero-section
+        hero-viewport-fit
         relative
-        min-h-[calc(100svh-4.8125rem)]
-        sm:min-h-[calc(100svh-5.3125rem)]
         w-full
         overflow-hidden
         bg-[#F8F4ED]
@@ -194,28 +66,21 @@ export function Hero() {
       "
     >
       {slide.poster && (
-        <>
-          <Swiper
-            modules={[Autoplay, Keyboard]}
-            loop={heroSlides.length > 1}
-            autoplay={heroSlides.length > 1 ? { delay: 5000, disableOnInteraction: false } : false}
-            keyboard={{ enabled: true, onlyInViewport: true }}
-            onSwiper={(swiper) => { swiperRef.current = swiper; }}
-            onSlideChange={(swiper) => setCurrentSlide(swiper.realIndex)}
-            className="!absolute !inset-0 !h-full min-h-[inherit]"
-          >
-            {heroSlides.map((heroSlide) => (
-              <SwiperSlide key={heroSlide.id}>
-                <HeroPoster slide={heroSlide} />
-              </SwiperSlide>
-            ))}
-          </Swiper>
-          <div className="pointer-events-none absolute inset-0 z-30">
-            <Container size="wide" className="relative h-full">
-              {controls}
-            </Container>
-          </div>
-        </>
+        <Swiper
+          navigation={heroSlides.length > 1}
+          modules={[Autoplay, Keyboard, Navigation]}
+          loop={heroSlides.length > 1}
+          autoplay={heroSlides.length > 1 ? { delay: 5000, disableOnInteraction: false } : false}
+          keyboard={{ enabled: true, onlyInViewport: true }}
+          onSlideChange={(swiper) => setCurrentSlide(swiper.realIndex)}
+          className="hero-swiper !absolute !inset-0 !h-full"
+        >
+          {heroSlides.map((heroSlide) => (
+            <SwiperSlide key={heroSlide.id}>
+              <HeroPoster slide={heroSlide} />
+            </SwiperSlide>
+          ))}
+        </Swiper>
       )}
 
       {!slide.poster && (
@@ -310,43 +175,16 @@ export function Hero() {
             <h1
               key={`hero-heading-main-${slide.id}-${t(slide.heading)}`}
               data-no-split="true"
-              className="
-                max-w-[950px]
-                font-editorial
-                text-[44px]
-                sm:text-[54px]
-                md:text-[66px]
-                lg:text-[78px]
-                xl:text-[88px]
-                font-semibold sm:font-bold
-                text-[#151210]
-                leading-[1.22] sm:leading-[1.15]
-                tracking-[-0.015em]
-                animate-fadeIn
-              "
+              className="hero-name-heading max-w-[1100px] font-editorial font-bold text-[#151210] text-[clamp(38px,10.4vw,58px)] sm:text-[62px] md:text-[74px] lg:text-[clamp(54px,min(5.8vw,11svh),108px)] leading-[1.14] sm:leading-[1.1] tracking-[0.005em]"
             >
-              {t(slide.heading).includes('\n') ? (
-                <>
-                  {t(slide.heading).split('\n')[0]}
-                  <br />
-                  <span className="text-saffron">{t(slide.heading).split('\n')[1]}</span>
-                </>
-              ) : t(slide.heading).includes(' ') ? (
-                <>
-                  {t(slide.heading).slice(0, t(slide.heading).lastIndexOf(' '))}
-                  {' '}
-                  <span className="text-saffron">{t(slide.heading).slice(t(slide.heading).lastIndexOf(' ') + 1)}</span>
-                </>
-              ) : (
-                t(slide.heading)
-              )}
+              <HeroHeadingText text={t(slide.heading)} isNameSlide={slide.id === 'hero-poster'} />
             </h1>
 
             {slide.nickname && (
               <p
                 key={`hero-nickname-main-${slide.id}-${t(slide.nickname)}`}
                 data-no-split="true"
-                className="mt-1 sm:mt-2 font-editorial text-lg sm:text-2xl md:text-[28px] lg:text-3xl font-semibold text-[#151210] tracking-normal animate-fadeIn"
+                className="mt-1 sm:mt-2 font-editorial text-[clamp(26px,6.8vw,34px)] sm:text-[34px] md:text-[38px] lg:text-[clamp(28px,min(2.8vw,5.4svh),48px)] font-bold text-saffron tracking-normal"
               >
                 {t(slide.nickname)}
               </p>
@@ -357,7 +195,7 @@ export function Hero() {
               <p
                 key={`hero-subtitle-main-${slide.id}-${t(slide.subtitle)}`}
                 data-no-split="true"
-                className="mt-2.5 sm:mt-3.5 max-w-[720px] font-editorial text-[20px] sm:text-[19px] md:text-[23px] lg:text-[28px] xl:text-[32px] font-medium sm:font-semibold leading-relaxed text-[#1E1916] whitespace-pre-line tracking-normal animate-fadeIn"
+                className="mt-2.5 sm:mt-3.5 max-w-[720px] font-editorial text-[20px] sm:text-[19px] md:text-[23px] lg:text-[28px] xl:text-[32px] font-medium sm:font-semibold leading-relaxed text-[#1E1916] whitespace-pre-line tracking-normal"
               >
                 {t(slide.subtitle)}
               </p>
@@ -568,12 +406,6 @@ export function Hero() {
             </div>
           </div>
         </div>
-
-        {/* =====================================================
-            SLIDER CONTROLS
-        ====================================================== */}
-
-        {controls}
       </Container>
         </>
       )}

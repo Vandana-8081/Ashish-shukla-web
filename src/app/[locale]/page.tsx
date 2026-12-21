@@ -2,8 +2,8 @@ import { Hero } from '@/components/home/Hero';
 import { GalleryTabs, NewsSection, ServiceCards, StoryFeature, VideosRow } from '@/components/story/HomeSections';
 import { Banner, Timeline } from '@/components/story/Blocks';
 import { LatestSocialMedia } from '@/components/home/LatestSocialMedia';
+import { HomeConnectCards } from '@/components/home/HomeConnectCards';
 import { InstagramUpdates } from '@/components/home/InstagramFeed';
-import { EcardHomeSection } from '@/components/ecard/EcardHomeSection';
 
 export default function LocalizedHomePage() {
   return (
@@ -16,10 +16,10 @@ export default function LocalizedHomePage() {
       <NewsSection />
       <GalleryTabs />
       <VideosRow />
+      <HomeConnectCards />
       <LatestSocialMedia
         instagramCard={<InstagramUpdates />}
       />
-      <EcardHomeSection />
     </>
   );
 }

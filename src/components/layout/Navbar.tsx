@@ -62,12 +62,12 @@ export function Navbar() {
         }`}
       >
         <div className="tricolor-rule" />
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex h-18 sm:h-20 items-center justify-between gap-4 transition-all duration-300">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 xl:px-8">
+          <div className="flex h-14 sm:h-16 items-center justify-between gap-3 min-[960px]:gap-4 xl:gap-6 transition-all duration-300">
             {/* Brand Logo */}
             <Link
               href={`/${locale}`}
-              className="-ml-1 flex items-center gap-3.5 rounded-lg p-1 transition-transform duration-200 hover:opacity-95 active:scale-98 focus-visible:outline-2 focus-visible:outline-[#F5660A] sm:-ml-2"
+              className="-ml-1 flex items-center gap-2 rounded-lg p-1 transition-transform duration-200 hover:opacity-95 active:scale-98 focus-visible:outline-2 focus-visible:outline-[#F5660A] sm:-ml-2 shrink-0"
               aria-label={dict.brand.name}
             >
               <Image
@@ -76,13 +76,13 @@ export function Navbar() {
                 width={2048}
                 height={677}
                 priority
-                className="h-12 w-auto max-w-[min(48vw,14rem)] shrink-0 object-contain sm:h-14 sm:max-w-[18rem] transition-all duration-300"
+                className="h-[38px] w-auto max-w-[min(45vw,11.1rem)] shrink-0 object-contain min-[960px]:h-[40px] min-[960px]:max-w-[11.5rem] min-[1160px]:h-[44px] xl:h-[51px] xl:max-w-[17rem] transition-all duration-300"
               />
             </Link>
 
-            {/* Desktop Navigation Links (with Contact in original position & smooth animated underlines) */}
-            <nav className="hidden xl:block" aria-label="Primary navigation">
-              <ul className="flex items-center gap-0.5 xl:gap-1 2xl:gap-1.5">
+            {/* Desktop Navigation Links (keeps generous spacing even at 125%-150% zoom) */}
+            <nav className="hidden min-[960px]:block" aria-label="Primary navigation">
+              <ul className="flex items-center gap-1 lg:gap-1.5 xl:gap-2">
                 {navigationItems.map((item) => {
                   const targetHref = getHref(item.path);
                   const isActive =
@@ -100,8 +100,8 @@ export function Navbar() {
                     >
                       <Link
                         href={targetHref}
-                        className={`relative flex min-h-11 items-center whitespace-nowrap px-3.5 xl:px-4 text-[0.9375rem] font-medium transition-colors duration-300
-                          after:absolute after:inset-x-3.5 xl:after:inset-x-4 after:bottom-1.5 after:h-[2px] after:origin-left after:bg-[#F5660A] after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.2,0.8,0.2,1)]
+                        className={`relative flex min-h-11 items-center whitespace-nowrap px-2 lg:px-2.5 xl:px-3.5 2xl:px-4 text-[13px] lg:text-[13.5px] xl:text-[0.9375rem] font-medium transition-colors duration-300
+                          after:absolute after:inset-x-2 lg:after:inset-x-2.5 xl:after:inset-x-3.5 2xl:after:inset-x-4 after:bottom-1.5 after:h-[2px] after:origin-left after:bg-[#F5660A] after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.2,0.8,0.2,1)]
                           ${
                             isActive
                               ? 'text-[#16191b] font-medium after:scale-x-100'
@@ -140,10 +140,10 @@ export function Navbar() {
               </ul>
             </nav>
 
-            {/* Desktop Actions (Original position: Social Buttons + Language Switcher) */}
-            <div className="hidden lg:flex items-center space-x-3">
+            {/* Desktop Actions (social icons appear when plenty of width is available so nav never cramps at 150% zoom) */}
+            <div className="hidden min-[960px]:flex items-center gap-2.5 xl:gap-3.5 shrink-0">
               {/* Social Buttons */}
-              <div className="flex items-center space-x-1.5 pr-1">
+              <div className="hidden min-[1180px]:flex items-center gap-1.5">
                 {socialLinks.map((link) => (
                   <a
                     key={link.platform}
@@ -151,7 +151,7 @@ export function Navbar() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Follow Ashish Shukla on ${link.label}`}
-                    className="w-10 h-10 rounded-full border border-black/10 bg-white/75 backdrop-blur-xs flex items-center justify-center text-[#3e3a34] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:border-black/20 focus-visible:outline-2 focus-visible:outline-[var(--saffron)]"
+                    className="w-8 h-8 xl:w-9 xl:h-9 rounded-full border border-black/10 bg-white/75 backdrop-blur-xs flex items-center justify-center text-[#3e3a34] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:border-black/20 focus-visible:outline-2 focus-visible:outline-[var(--saffron)]"
                   >
                     {getSocialIcon(link.platform)}
                   </a>
@@ -163,21 +163,21 @@ export function Navbar() {
             </div>
 
             {/* Mobile Header Controls */}
-            <div className="flex items-center gap-2.5 xl:hidden">
+            <div className="flex items-center gap-2.5 min-[960px]:hidden">
               <LanguageSwitcher locale={locale} />
 
-              {/* Rohit Pandey style smooth animated Menu button */}
+              {/* Mobile Hamburger Menu button (3 lines only) */}
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="flex items-center gap-2 rounded-full border border-black/10 bg-white/80 backdrop-blur-xs py-2 px-3.5 text-sm font-semibold text-[#151210] hover:bg-white hover:border-black/20 transition-all duration-300 shadow-2xs active:scale-95 cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white/80 backdrop-blur-xs text-[#151210] hover:bg-white hover:border-black/20 transition-all duration-300 shadow-2xs active:scale-95 cursor-pointer"
                 aria-label={locale === 'hi' ? 'मेन्यू खोलें' : 'Open navigation menu'}
                 aria-expanded={mobileMenuOpen}
               >
-                <span>{locale === 'hi' ? 'मेन्यू' : 'Menu'}</span>
-                <span aria-hidden="true" className="flex w-3.5 flex-col gap-[3.5px]">
-                  <span className="h-[1.5px] w-full bg-[#151210] rounded-full transition-all"></span>
-                  <span className="h-[1.5px] w-2/3 self-end bg-[#151210] rounded-full transition-all"></span>
+                <span aria-hidden="true" className="flex w-4.5 flex-col gap-[4px]">
+                  <span className="h-[1.8px] w-full bg-[#151210] rounded-full transition-all"></span>
+                  <span className="h-[1.8px] w-full bg-[#151210] rounded-full transition-all"></span>
+                  <span className="h-[1.8px] w-full bg-[#151210] rounded-full transition-all"></span>
                 </span>
               </button>
             </div>

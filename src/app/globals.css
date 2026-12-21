@@ -1,7 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Rozha+One&family=Karma:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
-@theme {
+@theme inline {
   --color-saffron: #F5660A;
   --color-saffron-light: #FF7D2B;
   --color-saffron-dark: #D45300;
@@ -13,11 +12,10 @@
   --color-muted: #6B625A;
   --color-border-subtle: #E8E2D8;
 
-  /* Classic French Garamond stack: Cormorant Garamond (high-contrast display) & EB Garamond (classic specimen) */
-  --font-serif: "Cormorant Garamond", "EB Garamond", Garamond, "Times New Roman", Georgia, serif;
-  --font-display: "Cormorant Garamond", "EB Garamond", Garamond, Georgia, serif;
-  --font-hindi-heading: "Rozha One", "Karma", Georgia, serif;
-  --font-sans: "Karma", Georgia, Cambria, serif;
+  /* English headings: Cormorant Garamond; Hindi headings: Rozha One; English body: Segoe UI / Arial; Hindi body: Karma */
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Garamond, "Times New Roman", Georgia, serif;
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Garamond, Georgia, serif;
+  --font-sans: "Segoe UI", Arial, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 :root {
@@ -26,6 +24,13 @@
   --text-muted: #6B625A;
   --brand-saffron: #F5660A;
   --bg-dark: #151210;
+
+  /* Explicit root font variables (never tree-shaken by Tailwind) */
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Garamond, "Times New Roman", Georgia, serif;
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Garamond, Georgia, serif;
+  --font-hindi-heading: var(--font-rozha), "Rozha One", "Karma", Georgia, serif;
+  --font-hindi-body: var(--font-karma), "Karma", Georgia, Cambria, serif;
+  --font-sans: "Segoe UI", Arial, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 /* Devanagari must not be letter-spaced: it splits conjuncts and matras apart. */
@@ -178,7 +183,7 @@ html:lang(hi) .font-editorial {
   height: 4px;
   background: linear-gradient(90deg, var(--saffron) 0 33%, #faf8f1 33% 66%, var(--green) 66%);
 }
-.container-site { width: min(1240px, 100% - 28px); margin-inline: auto; }
+.container-site { width: min(1240px, 100% - clamp(32px, 5vw, 72px)); margin-inline: auto; }
 .section-pad { padding-block: clamp(54px, 6vw, 88px); }
 .ed-display {
   font-family: var(--font-serif);
@@ -208,15 +213,15 @@ html:lang(hi) .font-editorial {
 @media (max-width: 640px) {
   .ed-display {
     font-size: clamp(32px, 9vw, 44px);
-    line-height: 1.04;
+    line-height: 1.14;
   }
   .ed-h2 {
     font-size: clamp(26px, 7vw, 34px);
-    line-height: 1.12;
+    line-height: 1.2;
   }
   .ed-title {
     font-size: clamp(32px, 9vw, 44px);
-    line-height: 1.08;
+    line-height: 1.16;
   }
 }
 html:lang(hi) .ed-display, html:lang(hi) .ed-h2, html:lang(hi) .ed-title {
@@ -226,34 +231,46 @@ html:lang(hi) .ed-display, html:lang(hi) .ed-h2, html:lang(hi) .ed-title {
   font-weight: 500;
   font-synthesis-weight: none;
 }
-html:lang(hi) h1 {
+html:lang(hi) h1:not(.hero-name-heading) {
   font-size: clamp(36px, 4.5vw, 58px) !important;
+  line-height: 1.28;
+}
+html:lang(hi) h1.hero-name-heading {
+  font-size: clamp(50px, min(6vw, 11.5svh), 96px) !important;
   line-height: 1.2;
 }
 html:lang(hi) h2 {
   font-size: clamp(1.75rem, 3.3vw, 2.6rem) !important;
-  line-height: 1.2;
+  line-height: 1.3;
 }
 @media (max-width: 640px) {
-  html:lang(hi) h1 { font-size: clamp(30px, 8.5vw, 40px) !important; }
-  html:lang(hi) h2 { font-size: clamp(26px, 6vw, 32px) !important; }
+  html:lang(hi) h1:not(.hero-name-heading) { font-size: clamp(30px, 8.5vw, 40px) !important; line-height: 1.3; }
+  html:lang(hi) h1.hero-name-heading { font-size: clamp(38px, 10.2vw, 56px) !important; line-height: 1.22; }
+  html:lang(hi) h2 { font-size: clamp(26px, 6.2vw, 34px) !important; line-height: 1.3; }
 }
-/* Keep the same Devanagari typeface across every Hindi page and component. */
+/* Hindi body text uses Karma across every Hindi page and component. */
 html:lang(hi) body,
 html:lang(hi) body * {
-  font-family: var(--font-sans) !important;
+  font-family: var(--font-hindi-body) !important;
   font-synthesis-weight: none;
 }
-/* Headings keep the display face (Eczar) in both languages. */
+/* English headings keep Cormorant Garamond; Hindi headings keep Rozha One (including nested spans & split lines). */
 h1, h2, h3 { font-family: var(--font-serif); }
 html:lang(hi) body h1,
+html:lang(hi) body h1 *,
 html:lang(hi) body h2,
+html:lang(hi) body h2 *,
 html:lang(hi) body h3,
+html:lang(hi) body h3 *,
 html:lang(hi) body .font-editorial,
+html:lang(hi) body .font-editorial *,
 html:lang(hi) body .ed-display,
+html:lang(hi) body .ed-display *,
 html:lang(hi) body .ed-h2,
-html:lang(hi) body .ed-title {
-  font-family: var(--font-serif) !important;
+html:lang(hi) body .ed-h2 *,
+html:lang(hi) body .ed-title,
+html:lang(hi) body .ed-title * {
+  font-family: var(--font-hindi-heading), var(--font-serif) !important;
 }
 @layer utilities {
   p[class~="text-base"],
@@ -325,10 +342,10 @@ html:lang(hi) body .ed-title {
   line-height: inherit;
 }
 
-/* Devanagari headings need adequate vertical line-height so matras and accents are never clipped */
+/* Devanagari headings need adequate vertical line-height so stacked lines and matras never touch */
 html:lang(hi) .split-line-child,
 html:lang(hi) .font-editorial {
-  line-height: 1.18 !important;
+  line-height: 1.3 !important;
 }
 
 @keyframes fadeIn {
@@ -345,4 +362,59 @@ html:lang(hi) .font-editorial {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Hero Swiper Navigation (swiperjs.com/demos#navigation) */
+.hero-swiper {
+  --swiper-navigation-color: #F5660A;
+  --swiper-navigation-size: 34px;
+  --swiper-navigation-sides-offset: 8px;
+}
+@media (min-width: 640px) {
+  .hero-swiper {
+    --swiper-navigation-size: 38px;
+    --swiper-navigation-sides-offset: 16px;
+  }
+}
+.hero-swiper .swiper-button-prev svg,
+.hero-swiper .swiper-button-next svg {
+  width: 18px;
+  height: 18px;
+}
+@media (min-width: 640px) {
+  .hero-swiper .swiper-button-prev svg,
+  .hero-swiper .swiper-button-next svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+.hero-swiper .swiper-button-prev,
+.hero-swiper .swiper-button-next {
+  filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.75));
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.hero-swiper .swiper-button-prev:hover,
+.hero-swiper .swiper-button-next:hover {
+  transform: scale(1.12);
+}
+
+/* Give English hero name wider editorial proportions without distorting Devanagari matras */
+html:not(:lang(hi)) .hero-name-heading {
+  transform: scaleX(1.07);
+  transform-origin: left center;
+}
+
+/* Full hero banner height fits cleanly inside the viewport without scrolling or cropping */
+.hero-viewport-fit {
+  height: min(calc(100svh - 3.8125rem), 150vw);
+}
+@media (min-width: 640px) {
+  .hero-viewport-fit {
+    height: min(calc(100svh - 4.3125rem), 140vw);
+  }
+}
+@media (min-width: 1024px) {
+  .hero-viewport-fit {
+    height: min(calc(100svh - 4.3125rem), 56.25vw);
+  }
 }

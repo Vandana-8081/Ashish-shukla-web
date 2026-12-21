@@ -5,44 +5,90 @@ import { useLanguage } from '@/lib/languageContext';
 import { Button } from '@/components/ui/Button';
 import type { HeroSlide } from '@/types';
 
+/** Renders 2-line hero headings: on name slide, keeps surname black and highlights "Rinku" in orange. */
+export function HeroHeadingText({ text, isNameSlide }: { text: string; isNameSlide: boolean }) {
+  if (!text.includes('\n')) return <>{text}</>;
+  const [line1, line2] = text.split('\n');
+  if (!isNameSlide) {
+    return (
+      <>
+        {line1}
+        <br />
+        <span className="text-saffron">{line2}</span>
+      </>
+    );
+  }
+  const spaceIdx = line2.indexOf(' ');
+  return (
+    <>
+      {line1}
+      <br />
+      {spaceIdx !== -1 ? (
+        <>
+          {line2.slice(0, spaceIdx)}{' '}
+          <span className="text-saffron">{line2.slice(spaceIdx + 1)}</span>
+        </>
+      ) : (
+        line2
+      )}
+    </>
+  );
+}
+
 /** Poster hero slide: full-width image with the usual hero text laid over its empty left side. */
 export function HeroPoster({ slide }: { slide: HeroSlide }) {
   const { t, getHref, dict } = useLanguage();
+  const isNameSlide = slide.id === 'hero-poster';
 
   return (
-    <div className="relative flex h-full w-full min-h-[inherit] flex-col overflow-hidden">
-      {/* Desktop: the poster fills the hero behind the text */}
+    <div className="relative flex h-full w-full flex-col overflow-hidden bg-[#F8F4ED]">
+      {/* Desktop: full-width seamless left background + full-height uncropped poster on the right */}
       <div className="absolute inset-0 hidden lg:block">
         <Image
-          key={`poster-${slide.image}`}
+          key={`poster-bg-${slide.image}`}
           src={slide.image}
-          alt={dict.hero.leaderCardTitle}
+          alt=""
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center"
+          aria-hidden="true"
+          className="object-cover object-left"
         />
+        <div
+          className="relative ml-auto h-full aspect-video max-w-full"
+          style={{
+            maskImage: 'linear-gradient(to right, transparent 0%, transparent 12%, #000 38%, #000 100%)',
+            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, transparent 12%, #000 38%, #000 100%)',
+          }}
+        >
+          <Image
+            key={`poster-${slide.image}`}
+            src={slide.image}
+            alt={dict.hero.leaderCardTitle}
+            fill
+            priority
+            sizes="100vw"
+            className="object-contain object-right"
+          />
+        </div>
       </div>
 
-      {/* Phones and tablets: the whole portrait poster is the background; the text sits just above his head */}
+      {/* Phones and tablets: single seamless portrait poster framed cleanly above mobile browser bars */}
       {slide.mobileImage && (
         <div className="absolute inset-0 overflow-hidden bg-[#FFF8F0] lg:hidden">
-          {/* Extends slightly below the hero so the foot of the poster is cropped, keeping his face and shoulders in view */}
-          <div className="absolute inset-0">
-            <Image
-              key={`poster-mobile-bg-${slide.mobileImage}`}
-              src={slide.mobileImage}
-              alt={dict.hero.leaderCardTitle}
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-center sm:object-[60%_20%]"
-            />
-          </div>
+          <Image
+            key={`poster-mobile-bg-${slide.mobileImage}`}
+            src={slide.mobileImage}
+            alt={dict.hero.leaderCardTitle}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-bottom"
+          />
         </div>
       )}
 
-      <div className={`z-10 flex flex-col justify-center ${slide.mobileImage ? 'absolute inset-x-0 top-20 sm:top-24 max-lg:bottom-auto' : 'relative shrink-0 pt-20 sm:pt-24 lg:pt-0'} px-5 sm:px-8 lg:absolute lg:inset-y-0 lg:left-0 lg:w-[62%] xl:w-[58%] lg:p-0 lg:pl-[8%]`}>
+      <div className={`z-10 flex flex-col justify-center ${slide.mobileImage ? 'absolute inset-x-0 top-6 sm:top-10 max-lg:bottom-auto' : 'relative shrink-0 pt-14 sm:pt-20 lg:pt-0'} px-7 sm:px-12 lg:absolute lg:inset-y-0 lg:left-0 lg:w-[64%] xl:w-[60%] lg:py-6 lg:pl-[clamp(56px,7vw,120px)] lg:pr-8`}>
         {/* Same text design as the other hero slides */}
         {slide.eyebrow && (
           <div className="eyebrow-label hero-eyebrow relative mb-2 sm:mb-3 lg:mb-4 inline-flex w-fit items-center rounded-sm border border-[#F2E4D7] bg-[#FFF9F2] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#B94F0B] shadow-sm sm:px-4 sm:py-2 sm:text-xs">
@@ -53,30 +99,16 @@ export function HeroPoster({ slide }: { slide: HeroSlide }) {
         <h1
           key={`hero-heading-${slide.id}-${t(slide.heading)}`}
           data-no-split="true"
-          className="max-w-[950px] font-editorial text-[44px] sm:text-[54px] md:text-[66px] lg:text-[78px] xl:text-[88px] font-semibold sm:font-bold leading-[1.22] sm:leading-[1.15] tracking-[-0.015em] text-[#151210] animate-fadeIn"
+          className="hero-name-heading max-w-[1100px] font-editorial font-bold text-[#151210] text-[clamp(38px,10.4vw,58px)] sm:text-[62px] md:text-[74px] lg:text-[clamp(54px,min(5.8vw,11svh),108px)] leading-[1.14] sm:leading-[1.1] tracking-[0.005em]"
         >
-          {t(slide.heading).includes('\n') ? (
-            <>
-              {t(slide.heading).split('\n')[0]}
-              <br />
-              <span className="text-saffron">{t(slide.heading).split('\n')[1]}</span>
-            </>
-          ) : t(slide.heading).includes(' ') ? (
-            <>
-              {t(slide.heading).slice(0, t(slide.heading).lastIndexOf(' '))}
-              {' '}
-              <span className="text-saffron">{t(slide.heading).slice(t(slide.heading).lastIndexOf(' ') + 1)}</span>
-            </>
-          ) : (
-            t(slide.heading)
-          )}
+          <HeroHeadingText text={t(slide.heading)} isNameSlide={isNameSlide} />
         </h1>
 
         {slide.nickname && (
           <p
             key={`hero-nickname-${slide.id}-${t(slide.nickname)}`}
             data-no-split="true"
-            className="mt-1 sm:mt-2 font-editorial text-lg sm:text-2xl md:text-[28px] lg:text-3xl font-semibold text-[#151210] tracking-normal animate-fadeIn"
+            className="mt-1 sm:mt-2 font-editorial text-[clamp(26px,6.8vw,34px)] sm:text-[34px] md:text-[38px] lg:text-[clamp(28px,min(2.8vw,5.4svh),48px)] font-bold text-saffron tracking-normal"
           >
             {t(slide.nickname)}
           </p>
@@ -86,7 +118,7 @@ export function HeroPoster({ slide }: { slide: HeroSlide }) {
           <p
             key={`hero-subtitle-${slide.id}-${t(slide.subtitle)}`}
             data-no-split="true"
-            className="mt-2.5 sm:mt-3.5 max-w-[720px] font-editorial text-[20px] sm:text-[19px] md:text-[23px] lg:text-[28px] xl:text-[32px] font-medium sm:font-semibold leading-[1.48] text-[#1E1916] whitespace-pre-line tracking-normal animate-fadeIn"
+            className="mt-2 sm:mt-3.5 max-w-[780px] font-editorial text-[clamp(16px,4.4vw,20px)] sm:text-[21px] md:text-[23px] lg:text-[clamp(17px,min(1.85vw,3.6svh),30px)] font-medium sm:font-semibold leading-[1.48] text-[#1E1916] whitespace-pre-line tracking-normal"
           >
             {t(slide.subtitle)}
           </p>
