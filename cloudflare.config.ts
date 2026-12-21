@@ -5,6 +5,7 @@ export default defineConfig({
     name: "ashish-shukla-web",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-21",
+    compatibilityFlags: ["nodejs_compat"],
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",
