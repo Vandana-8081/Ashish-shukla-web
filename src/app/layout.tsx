@@ -119,6 +119,13 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${cormorant.variable} ${rozha.variable} ${karma.variable}`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bip=e});",
+          }}
+        />
+      </head>
       <body className="min-h-screen flex flex-col bg-[#F8F4ED] text-[#171717] antialiased selection:bg-[#F5660A] selection:text-white">
         <LanguageProvider locale={locale}>
           <ServiceWorkerRegister />

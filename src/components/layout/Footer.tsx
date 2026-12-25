@@ -7,6 +7,7 @@ import { useLanguage } from '@/lib/languageContext';
 import { socialLinks } from '@/data/socialLinks';
 import { navigationItems } from '@/data/navigation';
 import { FacebookIcon, InstagramIcon, XIcon } from '@/components/ui/SocialIcons';
+import { InstallAppButton } from '@/components/layout/InstallAppButton';
 import { ArrowUpRight } from 'lucide-react';
 
 export function Footer() {
@@ -70,6 +71,7 @@ export function Footer() {
               {dict.footer.description}
             </p>
 
+            <InstallAppButton locale={locale} />
           </div>
 
           {/* Quick Links */}
