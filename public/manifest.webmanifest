@@ -1,0 +1,61 @@
+{
+  "id": "/",
+  "name": "Ashish Shukla \"Rinku\" – Bhagwantnagar Public Service",
+  "short_name": "Ashish Shukla",
+  "description": "Official web app of Ashish Shukla (Rinku), Chairman of Bhagwantnagar Nagar Panchayat, Unnao. Explore biography, public service, updates, e-Cards & connect.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#F5660A",
+  "background_color": "#F8F4ED",
+  "categories": ["government", "news"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Public Service & Vision",
+      "short_name": "Public Service",
+      "url": "/en/public-life",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Development & Ideas",
+      "short_name": "Development",
+      "url": "/en/development",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Greeting e-Card",
+      "short_name": "e-Card",
+      "url": "/en/e-card",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Connect & Contact",
+      "short_name": "Contact",
+      "url": "/en/contact",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

@@ -1,8 +1,9 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Karma, Rozha_One } from 'next/font/google';
 import './globals.css';
 import { LanguageProvider } from '@/lib/languageContext';
 import { SiteMotion } from '@/components/layout/SiteMotion';
+import { ServiceWorkerRegister } from '@/components/layout/ServiceWorkerRegister';
 import { OG_IMAGE, SITE_URL } from '@/lib/site';
 
 const cormorant = Cormorant_Garamond({
@@ -27,8 +28,24 @@ const karma = Karma({
   display: 'swap',
 });
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#F5660A',
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  applicationName: 'Ashish Shukla',
+  manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    title: 'Ashish Shukla',
+    statusBarStyle: 'default',
+  },
+  other: {
+    'mobile-web-app-capable': 'yes',
+  },
   title: {
     default: 'Ashish Shukla (Rinku) - Bhagwantnagar Public Service',
     template: '%s | Ashish Shukla',
@@ -79,9 +96,12 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: '/favicon.ico?v=2', sizes: 'any' },
-      { url: '/icons/icon.png?v=2', type: 'image/png', sizes: '512x512' },
+      { url: '/icons/icon-192.png', type: 'image/png', sizes: '192x192' },
+      { url: '/icons/icon-512.png', type: 'image/png', sizes: '512x512' },
     ],
-    apple: '/icons/apple-touch-icon.png?v=2',
+    apple: [
+      { url: '/icons/apple-touch-icon.png?v=2', type: 'image/png', sizes: '180x180' },
+    ],
   },
 };
 
@@ -101,6 +121,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen flex flex-col bg-[#F8F4ED] text-[#171717] antialiased selection:bg-[#F5660A] selection:text-white">
         <LanguageProvider locale={locale}>
+          <ServiceWorkerRegister />
           <SiteMotion />
           {children}
         </LanguageProvider>

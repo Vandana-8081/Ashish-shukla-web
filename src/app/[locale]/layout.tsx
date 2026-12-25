@@ -75,12 +75,21 @@ export async function generateMetadata({
       creator: '@Ashish4Shuka',
       images: [OG_IMAGE],
     },
+    manifest: '/manifest.webmanifest',
+    appleWebApp: {
+      capable: true,
+      title: dict.brand.name,
+      statusBarStyle: 'default',
+    },
     icons: {
       icon: [
-      { url: '/favicon.ico?v=2', sizes: 'any' },
-      { url: '/icons/icon.png?v=2', type: 'image/png', sizes: '512x512' },
-    ],
-      apple: '/icons/apple-touch-icon.png?v=2',
+        { url: '/favicon.ico?v=2', sizes: 'any' },
+        { url: '/icons/icon-192.png', type: 'image/png', sizes: '192x192' },
+        { url: '/icons/icon-512.png', type: 'image/png', sizes: '512x512' },
+      ],
+      apple: [
+        { url: '/icons/apple-touch-icon.png?v=2', type: 'image/png', sizes: '180x180' },
+      ],
     },
   };
 }
